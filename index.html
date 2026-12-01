@@ -3,18 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>CENTR☆L WINGS | Secreto del Trono</title>
+  <title>CENTR☆L WINGS | El Secreto del Trono</title>
   <style>
     :root {
-      --bg-dark: #0a0c0b;
-      --bg-card: #131715;
-      --bg-card-alt: #191f1c;
+      --bg-dark: #090b0a;
+      --bg-card: #121714;
+      --bg-card-alt: #181f1b;
       --wimbledon: #0d8a4b;
-      --wimbledon-bright: #14b362;
-      --border-solid: #28332d;
-      --text-main: #f4f6f5;
-      --text-muted: #9aa8a0;
-      --danger: #e04646;
+      --wimbledon-bright: #16c16b;
+      --border-solid: #28352e;
+      --text-main: #f4f7f5;
+      --text-muted: #98a89f;
     }
 
     * {
@@ -26,9 +25,13 @@
       -webkit-user-select: none;
     }
 
+    html, body {
+      overscroll-behavior-y: contain;
+    }
+
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: linear-gradient(160deg, #090b0a 0%, #121714 100%);
+      background: linear-gradient(160deg, #080a09 0%, #111714 100%);
       color: var(--text-main);
       min-height: 100vh;
       overflow-x: hidden;
@@ -37,19 +40,27 @@
       align-items: center;
     }
 
-    /* Barra superior con marca de agua en vivo */
+    /* Header fijo con Logo + Botón Mute */
     .top-bar {
       width: 100%;
       max-width: 480px;
-      padding: 14px 18px 10px;
+      padding: 12px 16px 10px;
       display: flex;
       flex-direction: column;
       align-items: center;
       border-bottom: 1px solid var(--border-solid);
-      background: rgba(10, 12, 11, 0.92);
+      background: rgba(9, 11, 10, 0.94);
       position: sticky;
       top: 0;
-      z-index: 20;
+      z-index: 30;
+    }
+
+    .top-row {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
     }
 
     .brand-logo {
@@ -63,14 +74,14 @@
     .brand-top {
       display: inline-flex;
       align-items: center;
-      font-size: 1.55rem;
+      font-size: 1.5rem;
       font-weight: 900;
       letter-spacing: 3px;
       color: var(--wimbledon-bright);
     }
 
     .brand-bottom {
-      font-size: 1.1rem;
+      font-size: 1.05rem;
       font-weight: 800;
       letter-spacing: 6px;
       color: #ffffff;
@@ -78,21 +89,42 @@
     }
 
     .star-svg {
-      width: 24px;
-      height: 24px;
+      width: 22px;
+      height: 22px;
       margin: 0 2px;
-      display: inline-block;
-      vertical-align: middle;
+    }
+
+    .mute-btn {
+      position: absolute;
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      background: #151c18;
+      border: 1.5px solid var(--border-solid);
+      color: #fff;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      font-size: 1.15rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .mute-btn.muted {
+      border-color: #552b2b;
+      opacity: 0.75;
     }
 
     .live-watermark {
       margin-top: 8px;
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       letter-spacing: 1px;
       color: var(--text-muted);
-      background: #141a17;
+      background: #131916;
       border: 1px solid var(--border-solid);
-      padding: 4px 10px;
+      padding: 3px 10px;
       border-radius: 999px;
       display: flex;
       align-items: center;
@@ -109,293 +141,395 @@
 
     @keyframes pulse {
       0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.35; transform: scale(0.8); }
+      50% { opacity: 0.3; transform: scale(0.8); }
     }
 
-    /* Contenedor principal */
+    /* Contenedor Principal */
     .container {
       width: 100%;
       max-width: 480px;
-      padding: 18px 16px 40px;
+      padding: 16px 14px 44px;
       flex: 1;
       display: flex;
       flex-direction: column;
-      gap: 18px;
-    }
-
-    .badge-day {
-      display: inline-block;
-      background: var(--wimbledon);
-      color: #fff;
-      font-size: 0.75rem;
-      font-weight: 800;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      padding: 5px 12px;
-      border-radius: 6px;
-      margin-bottom: 10px;
+      gap: 16px;
     }
 
     .card {
       background: var(--bg-card);
       border: 1.5px solid var(--border-solid);
       border-radius: 16px;
-      padding: 18px;
+      padding: 16px;
       position: relative;
       overflow: hidden;
     }
 
-    .card-hero {
-      border-color: var(--wimbledon);
+    .badge-day {
+      display: inline-block;
+      background: var(--wimbledon);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 8px;
     }
 
     .card-title {
-      font-size: 1.25rem;
+      font-size: 1.18rem;
       font-weight: 800;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
       color: #fff;
     }
 
     .card-desc {
-      font-size: 0.95rem;
-      line-height: 1.45;
-      color: #d6dfd9;
+      font-size: 0.9rem;
+      line-height: 1.42;
+      color: #d4dfd8;
     }
 
     .price-tag {
       display: inline-block;
-      margin-top: 12px;
-      font-size: 1.6rem;
-      font-weight: 900;
-      color: var(--wimbledon-bright);
-      background: rgba(13, 138, 75, 0.14);
-      border: 1.5px solid var(--wimbledon);
-      padding: 4px 14px;
-      border-radius: 10px;
-    }
-
-    .extra-promo-box {
-      margin-top: 14px;
-      padding-top: 14px;
-      border-top: 1px dashed var(--border-solid);
-    }
-
-    /* Capa de juego Fase 1: Limpiar caquitas */
-    .poop-stage {
-      position: relative;
-      min-height: 210px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-    }
-
-    .blurred-content {
-      filter: blur(11px);
-      opacity: 0.25;
-      transition: filter 0.45s ease, opacity 0.45s ease;
-      pointer-events: none;
-    }
-
-    .blurred-content.revealed {
-      filter: blur(0);
-      opacity: 1;
-      pointer-events: auto;
-    }
-
-    .poop-overlay {
-      position: absolute;
-      inset: 0;
-      z-index: 5;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      background: rgba(10, 12, 11, 0.55);
-      border-radius: 14px;
-      padding: 12px;
-      text-align: center;
-    }
-
-    .poop-instruction {
-      font-size: 0.9rem;
-      font-weight: 700;
-      color: #fff;
-      background: #0a0c0b;
-      border: 1px solid var(--wimbledon);
-      padding: 6px 12px;
-      border-radius: 999px;
-      margin-bottom: 14px;
-    }
-
-    .poop-grid {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 14px;
-      max-width: 260px;
-    }
-
-    .poop-btn {
-      font-size: 2.6rem;
-      background: #1a211d;
-      border: 1.5px solid var(--border-solid);
-      border-radius: 14px;
-      width: 68px;
-      height: 68px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      transition: transform 0.12s ease, opacity 0.2s ease;
-    }
-
-    .poop-btn:active {
-      transform: scale(0.82);
-    }
-
-    .poop-btn.cleaned {
-      transform: scale(1.3);
-      opacity: 0;
-      pointer-events: none;
-    }
-
-    /* Fase 1B: Rollo de papel deslizante */
-    .tp-section {
-      display: none;
-      animation: fadeIn 0.4s ease forwards;
-    }
-
-    .tp-slider-box {
-      background: var(--bg-card-alt);
-      border: 1.5px solid var(--border-solid);
-      border-radius: 14px;
-      padding: 14px;
-      text-align: center;
-    }
-
-    .tp-label {
-      font-size: 0.9rem;
-      font-weight: 700;
-      margin-bottom: 10px;
-      display: block;
-    }
-
-    input[type="range"].tp-range {
-      -webkit-appearance: none;
-      width: 100%;
-      height: 16px;
-      background: #232c27;
-      border-radius: 10px;
-      outline: none;
-      border: 1px solid var(--border-solid);
-    }
-
-    input[type="range"].tp-range::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      background: #ffffff;
-      border: 3px solid var(--wimbledon);
-      cursor: pointer;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.5);
-    }
-
-    /* Lista de otros días */
-    .other-days-section {
-      display: none;
-      animation: fadeIn 0.4s ease forwards;
-    }
-
-    .day-row {
-      background: var(--bg-card-alt);
-      border: 1px solid var(--border-solid);
-      border-radius: 12px;
-      padding: 12px 14px;
       margin-top: 10px;
-    }
-
-    .day-row-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 6px;
-    }
-
-    .day-row-name {
-      font-weight: 800;
-      font-size: 0.85rem;
-      letter-spacing: 1px;
-      color: var(--wimbledon-bright);
-    }
-
-    .day-row-price {
+      font-size: 1.5rem;
       font-weight: 900;
-      font-size: 0.95rem;
-      color: #fff;
+      color: var(--wimbledon-bright);
+      background: rgba(13, 138, 75, 0.16);
+      border: 1.5px solid var(--wimbledon);
+      padding: 3px 12px;
+      border-radius: 10px;
     }
 
-    .day-row-desc {
-      font-size: 0.84rem;
-      color: var(--text-muted);
-      line-height: 1.4;
-    }
-
-    /* Botones */
     .btn {
       width: 100%;
-      padding: 14px 16px;
+      padding: 13px 16px;
       border-radius: 12px;
-      font-size: 0.98rem;
+      font-size: 0.95rem;
       font-weight: 800;
       letter-spacing: 0.5px;
       border: 1.5px solid var(--wimbledon);
       background: var(--wimbledon);
       color: #fff;
       cursor: pointer;
-      transition: transform 0.1s ease, background 0.2s ease;
     }
 
-    .btn:active {
-      transform: scale(0.98);
-    }
+    .btn:active { transform: scale(0.98); }
 
     .btn-outline {
       background: transparent;
       color: var(--wimbledon-bright);
     }
 
-    /* Fase 2: Modo Arcade */
-    .arcade-section {
+    /* ==========================================
+       FASE 1: JALAR LA CADENA DEL BAÑO
+    ========================================== */
+    .flush-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 20px 12px 26px;
+      gap: 14px;
+    }
+
+    .flush-track {
+      width: 84px;
+      height: 220px;
+      background: #0b0e0c;
+      border: 2px solid var(--border-solid);
+      border-radius: 42px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-top: 10px;
+      touch-action: none;
+    }
+
+    .chain-line {
+      width: 6px;
+      background: repeating-linear-gradient(
+        to bottom,
+        #bfc9c3 0px, #bfc9c3 5px,
+        #4e5953 5px, #4e5953 9px
+      );
+      height: 46px;
+      border-radius: 3px;
+      transition: height 0.05s linear;
+    }
+
+    .chain-handle {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #e2e8e4, #8b9991);
+      border: 3px solid var(--wimbledon);
+      color: #090b0a;
+      font-size: 1.6rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: grab;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.6);
+      touch-action: none;
+    }
+
+    .chain-handle:active { cursor: grabbing; }
+
+    .flush-hint {
+      font-size: 0.84rem;
+      color: var(--wimbledon-bright);
+      font-weight: 700;
+      animation: bounceDown 1.3s infinite;
+    }
+
+    @keyframes bounceDown {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(5px); }
+    }
+
+    /* ==========================================
+       FASE 2: PINBALL CON PROMO DE FONDO
+    ========================================== */
+    .pinball-section {
       display: none;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
       animation: fadeIn 0.4s ease forwards;
     }
 
-    .arcade-hud {
+    .pinball-hud {
       display: flex;
       justify-content: space-between;
-      font-size: 0.88rem;
-      font-weight: 800;
+      align-items: center;
       background: var(--bg-card-alt);
       border: 1px solid var(--border-solid);
-      padding: 10px 14px;
+      padding: 8px 14px;
       border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 800;
+    }
+
+    .pinball-wrapper {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 340 / 440;
+      background: #0a0e0c;
+      border: 2px solid var(--wimbledon);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    /* Promo de HOY integrada en el fondo del Pinball */
+    .pinball-bg-promo {
+      position: absolute;
+      inset: 14px 16px 86px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.92;
+    }
+
+    .pinball-bg-promo .badge-day {
+      font-size: 0.68rem;
+      margin-bottom: 6px;
+    }
+
+    .pinball-bg-promo h2 {
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: #ffffff;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.9);
+      margin-bottom: 5px;
+    }
+
+    .pinball-bg-promo p {
+      font-size: 0.8rem;
+      color: #cfe0d6;
+      line-height: 1.35;
+      max-width: 260px;
+      text-shadow: 0 1px 6px rgba(0,0,0,0.9);
+    }
+
+    .pinball-bg-promo .price-tag {
+      font-size: 1.45rem;
+      margin-top: 8px;
+      background: rgba(9, 11, 10, 0.78);
+    }
+
+    .pinball-bg-extra {
+      margin-top: 8px;
+      font-size: 0.72rem;
+      color: #16c16b;
+      background: rgba(9, 11, 10, 0.75);
+      border: 1px dashed var(--wimbledon);
+      padding: 5px 8px;
+      border-radius: 8px;
+      max-width: 265px;
+      line-height: 1.3;
+    }
+
+    #pinballCanvas {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      display: block;
+      touch-action: none;
+    }
+
+    .flipper-controls {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .flipper-btn {
+      padding: 15px;
+      border-radius: 12px;
+      background: #16201b;
+      border: 2px solid var(--wimbledon);
+      color: #fff;
+      font-weight: 900;
+      font-size: 0.95rem;
+      letter-spacing: 1px;
+      cursor: pointer;
+      touch-action: none;
+    }
+
+    .flipper-btn:active, .flipper-btn.active {
+      background: var(--wimbledon);
+      transform: scale(0.97);
+    }
+
+    /* ==========================================
+       FASE 3: PROMO SECUNDARIA (TODOS LOS DÍAS)
+    ========================================== */
+    .secondary-section {
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+      animation: fadeIn 0.45s ease forwards;
+    }
+
+    .pinball-lost-banner {
+      background: rgba(22, 193, 107, 0.12);
+      border: 1px solid var(--wimbledon);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      text-align: center;
+      color: #d9efe3;
+    }
+
+    /* ==========================================
+       FASE 4: ESPEJO EMPAÑADO (OTROS DÍAS)
+    ========================================== */
+    .mirror-section {
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+      animation: fadeIn 0.45s ease forwards;
+    }
+
+    .mirror-frame {
+      position: relative;
+      border: 5px solid #49564f;
+      border-radius: 18px;
+      background: linear-gradient(145deg, #161d19, #0c100e);
+      overflow: hidden;
+      min-height: 360px;
+      box-shadow: inset 0 0 24px rgba(0,0,0,0.8);
+    }
+
+    .mirror-content {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .day-row {
+      background: rgba(10, 14, 12, 0.82);
+      border: 1px solid var(--border-solid);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+
+    .day-row-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 4px;
+    }
+
+    .day-row-name {
+      font-weight: 900;
+      font-size: 0.82rem;
+      letter-spacing: 1px;
+      color: var(--wimbledon-bright);
+    }
+
+    .day-row-price {
+      font-weight: 900;
+      font-size: 0.92rem;
+      color: #fff;
+    }
+
+    .day-row-desc {
+      font-size: 0.8rem;
+      color: #c2cfc8;
+      line-height: 1.35;
+    }
+
+    #mirrorCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 5;
+      touch-action: none;
+      cursor: crosshair;
+      transition: opacity 0.6s ease;
+    }
+
+    .mirror-tip {
+      font-size: 0.82rem;
+      color: var(--wimbledon-bright);
+      text-align: center;
+      font-weight: 700;
+    }
+
+    /* ==========================================
+       FASE 5: ARCADE 💩 ESQUIVA EL BAÑO
+    ========================================== */
+    .arcade-section {
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+      animation: fadeIn 0.4s ease forwards;
     }
 
     #arcadeCanvas {
       width: 100%;
-      height: 360px;
-      background: #080a09;
-      border: 1.5px solid var(--wimbledon);
+      height: 350px;
+      background: #080b09;
+      border: 2px solid var(--wimbledon);
       border-radius: 14px;
       touch-action: none;
       display: block;
     }
 
-    /* Pantalla Negra de Seguridad Troll */
+    /* ==========================================
+       PANTALLA NEGRA TROLL + ADMIN MODAL
+    ========================================== */
     #trollScreen {
       position: fixed;
       inset: 0;
@@ -409,39 +543,27 @@
       text-align: center;
     }
 
-    .troll-emoji {
-      font-size: 4rem;
-      margin-bottom: 16px;
-    }
-
+    .troll-emoji { font-size: 4rem; margin-bottom: 14px; }
     .troll-title {
-      font-size: 1.45rem;
+      font-size: 1.4rem;
       font-weight: 900;
       color: var(--wimbledon-bright);
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       text-transform: uppercase;
-      letter-spacing: 1px;
     }
-
     .troll-msg {
-      font-size: 1.02rem;
-      line-height: 1.55;
+      font-size: 1rem;
+      line-height: 1.5;
       color: #e4e9e6;
       max-width: 340px;
-      margin-bottom: 24px;
+      margin-bottom: 22px;
     }
+    .troll-footer { font-size: 0.76rem; color: #5b6961; }
 
-    .troll-footer {
-      font-size: 0.78rem;
-      color: #5e6b64;
-      margin-top: 10px;
-    }
-
-    /* Modal secreto Admin */
     #adminModal {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.88);
+      background: rgba(0, 0, 0, 0.9);
       z-index: 10000;
       display: none;
       align-items: center;
@@ -450,30 +572,24 @@
     }
 
     .admin-box {
-      background: #141916;
+      background: #131916;
       border: 1.5px solid var(--wimbledon);
       border-radius: 16px;
       padding: 20px;
       width: 100%;
-      max-width: 360px;
+      max-width: 350px;
       display: flex;
       flex-direction: column;
       gap: 12px;
-    }
-
-    .admin-box h3 {
-      color: var(--wimbledon-bright);
-      font-size: 1.1rem;
     }
 
     .admin-box select {
       width: 100%;
       padding: 10px;
       border-radius: 8px;
-      background: #0b0e0c;
+      background: #090c0a;
       color: #fff;
       border: 1px solid var(--border-solid);
-      font-size: 0.95rem;
     }
 
     @keyframes fadeIn {
@@ -484,93 +600,118 @@
 </head>
 <body>
 
-  <!-- Header con Logo CENTR☆L WINGS (Toca 5 veces para Modo Admin) -->
+  <!-- Header -->
   <header class="top-bar">
-    <div class="brand-logo" id="secretLogoTrigger">
-      <div class="brand-top">
-        CENTR
-        <svg class="star-svg" viewBox="0 0 24 24" fill="none" stroke="#14b362" stroke-width="2.1" stroke-linejoin="round">
-          <polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26" />
-        </svg>
-        L
+    <div class="top-row">
+      <div class="brand-logo" id="secretLogoTrigger">
+        <div class="brand-top">
+          CENTR
+          <svg class="star-svg" viewBox="0 0 24 24" fill="none" stroke="#16c16b" stroke-width="2.1" stroke-linejoin="round">
+            <polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26" />
+          </svg>
+          L
+        </div>
+        <div class="brand-bottom">WINGS</div>
       </div>
-      <div class="brand-bottom">WINGS</div>
+      <button class="mute-btn" id="muteBtn" title="Activar/Silenciar sonido">🔊</button>
     </div>
     <div class="live-watermark">
       <span class="live-dot"></span>
-      <span id="liveClock">Cargando hora en vivo...</span>
+      <span id="liveClock">EN VIVO...</span>
     </div>
   </header>
 
-  <!-- Contenido Principal -->
   <main class="container" id="mainApp">
 
-    <!-- FASE 1A: Promo Protagonista del Día -->
-    <section class="card card-hero">
-      <div class="poop-stage">
-        <div class="poop-overlay" id="poopOverlay">
-          <div class="poop-instruction" id="poopInstruction">💩 ¡Toca todas para limpiar la promo de HOY!</div>
-          <div class="poop-grid" id="poopGrid"></div>
-        </div>
+    <!-- FASE 1: JALAR LA CADENA DEL BAÑO -->
+    <section class="card flush-stage" id="flushSection">
+      <span class="badge-day">BIENVENIDO AL TRONO</span>
+      <h2 class="card-title">Jala la cadena para activar la promo de HOY</h2>
+      <p class="card-desc">Desliza la palanca hacia abajo para soltar la bola del Pinball.</p>
 
-        <div class="blurred-content" id="heroContent">
+      <div class="flush-track" id="flushTrack">
+        <div class="chain-line" id="chainLine"></div>
+        <div class="chain-handle" id="chainHandle">🚽</div>
+      </div>
+      <div class="flush-hint">⬇️ ¡JÁLALE HASTA ABAJO! ⬇️</div>
+    </section>
+
+    <!-- FASE 2: PINBALL CON LA PROMO PROTAGONISTA DE FONDO -->
+    <section class="pinball-section" id="pinballSection">
+      <div class="pinball-hud">
+        <span>🎯 PINBALL DEL TRONO</span>
+        <span>Pts: <strong id="pinballScore" style="color:#16c16b;">0</strong></span>
+      </div>
+
+      <div class="pinball-wrapper">
+        <!-- Promo protagonista de HOY visible en el fondo de la mesa -->
+        <div class="pinball-bg-promo">
           <span class="badge-day" id="heroBadge">HOY</span>
-          <h2 class="card-title" id="heroTitle"></h2>
-          <p class="card-desc" id="heroDesc"></p>
+          <h2 id="heroTitle"></h2>
+          <p id="heroDesc"></p>
           <div class="price-tag" id="heroPrice"></div>
-          <div id="heroExtra"></div>
+          <div class="pinball-bg-extra" id="heroExtra" style="display:none;"></div>
         </div>
+        <canvas id="pinballCanvas" width="340" height="440"></canvas>
+      </div>
+
+      <div class="flipper-controls">
+        <button class="flipper-btn" id="leftFlipperBtn">◀ PALETA IZQ</button>
+        <button class="flipper-btn" id="rightFlipperBtn">PALETA DER ▶</button>
       </div>
     </section>
 
-    <!-- FASE 1B: Promo Secundaria (Todos los Días) -->
-    <section class="tp-section" id="tpSection">
-      <div class="tp-slider-box" id="tpSliderBox">
-        <label class="tp-label" for="tpRange">🧻 Jala el rollo hasta el final para destapar la de TODOS LOS DÍAS</label>
-        <input type="range" id="tpRange" class="tp-range" min="0" max="100" value="0" />
+    <!-- FASE 3: AL PERDER EL PINBALL -> PROMO DE TODOS LOS DÍAS -->
+    <section class="secondary-section" id="secondarySection">
+      <div class="pinball-lost-banner" id="pinballLostMsg">
+        ¡Se fue por el drenaje! 🚽 Hiciste 0 pts — pero igual te llevas la promo de TODOS LOS DÍAS:
       </div>
 
-      <div class="card" id="everydayCard" style="display:none; margin-top:12px;">
-        <span class="badge-day" style="background:#26322b; color:#14b362; border:1px solid #14b362;">TODOS LOS DÍAS</span>
+      <div class="card" style="border-color: var(--wimbledon);">
+        <span class="badge-day" style="background:#1c2922; color:#16c16b; border:1px solid #16c16b;">TODOS LOS DÍAS</span>
         <h3 class="card-title" id="everydayTitle"></h3>
         <p class="card-desc" id="everydayDesc"></p>
         <div class="price-tag" id="everydayPrice"></div>
       </div>
-    </section>
 
-    <!-- FASE 1C: Demás Días de la Semana -->
-    <section class="other-days-section" id="otherDaysSection">
-      <button class="btn btn-outline" id="toggleOthersBtn">📅 Ver promos de los demás días</button>
-      <div id="otherDaysList" style="display:none; margin-top: 8px;"></div>
-    </section>
-
-    <!-- Botón para lanzar Fase 2 (Arcade) -->
-    <section id="arcadeLauncher" style="display:none;">
-      <button class="btn" id="startArcadeBtn">🕹️ ¿Sigues en el trono? Juega Modo Arcade</button>
-    </section>
-
-    <!-- FASE 2: Mini-Juego Arcade -->
-    <section class="arcade-section" id="arcadeSection">
-      <div class="arcade-hud">
-        <span>⭐ Puntos: <strong id="scoreVal">0</strong></span>
-        <span>⚡ Nivel: <strong id="levelVal">1</strong></span>
-        <span>🏆 Récord: <strong id="bestVal">0</strong></span>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+        <button class="btn btn-outline" id="replayPinballBtn">🔄 Otro Pinball</button>
+        <button class="btn" id="openMirrorBtn">🪞 Ver otros días</button>
       </div>
-      <canvas id="arcadeCanvas" width="360" height="360"></canvas>
-      <p style="font-size:0.8rem; color:var(--text-muted); text-align:center;">
-        Desliza tu dedo para mover la ☆. Esquiva 💩 y 🪠, atrapa 🍗 (+10 pts). ¡Cada 5 seg sube la velocidad!
+    </section>
+
+    <!-- FASE 4: ESPEJO EMPAÑADO PARA DESCUBRIR LOS DEMÁS DÍAS -->
+    <section class="mirror-section" id="mirrorSection">
+      <div class="mirror-tip" id="mirrorTip">🪞 Frota el espejo empañado con tu dedo para ver los demás días</div>
+      <div class="mirror-frame" id="mirrorFrame">
+        <div class="mirror-content" id="otherDaysList"></div>
+        <canvas id="mirrorCanvas"></canvas>
+      </div>
+      <button class="btn" id="startArcadeBtn" style="display:none;">💩 ¡Ahora sí! Jugar "Esquiva el Baño"</button>
+    </section>
+
+    <!-- FASE 5: ARCADE 💩 ESQUIVANDO OBJETOS DE BAÑO -->
+    <section class="arcade-section" id="arcadeSection">
+      <div class="pinball-hud">
+        <span>💩 Pts: <strong id="arcadeScore">0</strong></span>
+        <span>⚡ Nivel: <strong id="arcadeLevel">1</strong></span>
+        <span>🏆 Récord: <strong id="arcadeBest">0</strong></span>
+      </div>
+      <canvas id="arcadeCanvas" width="360" height="350"></canvas>
+      <p style="font-size:0.78rem; color:var(--text-muted); text-align:center;">
+        Mueve la 💩 con tu dedo. Esquiva 🪠 🧻 🧼 🪥 🧽 y atrapa 🍗 (+15 pts). ¡Cada 5 seg acelera!
       </p>
-      <button class="btn btn-outline" id="restartArcadeBtn" style="display:none;">🔄 Intentar de nuevo</button>
+      <button class="btn btn-outline" id="restartArcadeBtn" style="display:none;">🔄 Jugar de nuevo</button>
     </section>
 
   </main>
 
   <!-- PANTALLA NEGRA DE SEGURIDAD TROLL -->
   <div id="trollScreen">
-    <div class="brand-logo" id="trollLogoTrigger" style="margin-bottom:28px; opacity:0.85;">
+    <div class="brand-logo" id="trollLogoTrigger" style="margin-bottom:26px; opacity:0.85;">
       <div class="brand-top">
         CENTR
-        <svg class="star-svg" viewBox="0 0 24 24" fill="none" stroke="#14b362" stroke-width="2.1" stroke-linejoin="round">
+        <svg class="star-svg" viewBox="0 0 24 24" fill="none" stroke="#16c16b" stroke-width="2.1" stroke-linejoin="round">
           <polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26" />
         </svg>
         L
@@ -583,12 +724,12 @@
     <div class="troll-footer">Lo que pasa en el baño de CENTR☆L WINGS, se queda en el baño.</div>
   </div>
 
-  <!-- MODAL SECRETO DE ADMIN (5 toques en el logo) -->
+  <!-- MODAL SECRETO ADMIN (5 toques en logo) -->
   <div id="adminModal">
     <div class="admin-box">
-      <h3>🛠️ Modo Admin (Pruebas)</h3>
-      <p style="font-size:0.82rem; color:var(--text-muted);">
-        Simula cualquier día de la semana y desbloquea la pantalla para probar sin escanear QR.
+      <h3 style="color:#16c16b;">🛠️ Modo Admin (Pruebas)</h3>
+      <p style="font-size:0.8rem; color:var(--text-muted);">
+        Simula cualquier día y desbloquea la seguridad para probar el flujo completo.
       </p>
       <select id="adminDaySelect">
         <option value="auto">Día Real (Automático)</option>
@@ -600,14 +741,118 @@
         <option value="6">Sábado (Fin de semana)</option>
         <option value="0">Domingo (Fin de semana)</option>
       </select>
-      <button class="btn" id="adminApplyBtn">Aplicar y Desbloquear</button>
+      <button class="btn" id="adminApplyBtn">Aplicar y Reiniciar Flujo</button>
       <button class="btn btn-outline" id="adminCloseBtn">Cerrar</button>
     </div>
   </div>
 
   <script>
     // ==========================================
-    // 1. BASE DE DATOS DE PROMOS (DE CAJÓN)
+    // 1. MOTOR DE SONIDOS (WEB AUDIO API + MUTE)
+    // ==========================================
+    const SoundFX = (() => {
+      let ctx = null;
+      let muted = false;
+      let lastSqueak = 0;
+
+      function ensureCtx() {
+        if (!ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) ctx = new AudioCtx();
+        }
+        if (ctx && ctx.state === "suspended") ctx.resume();
+      }
+
+      function toggleMute() {
+        muted = !muted;
+        const btn = document.getElementById("muteBtn");
+        btn.textContent = muted ? "🔇" : "🔊";
+        btn.classList.toggle("muted", muted);
+      }
+
+      // Sonido realista de descarga de baño (ruido filtrado descendente + remolino)
+      function flush() {
+        if (muted) return;
+        ensureCtx();
+        if (!ctx) return;
+        const dur = 1.45;
+        const bufferSize = ctx.sampleRate * dur;
+        const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) data[i] = Math.random() * 2 - 1;
+
+        const noise = ctx.createBufferSource();
+        noise.buffer = buffer;
+
+        const filter = ctx.createBiquadFilter();
+        filter.type = "bandpass";
+        filter.Q.value = 1.4;
+        filter.frequency.setValueAtTime(1400, ctx.currentTime);
+        filter.frequency.exponentialRampToValueAtTime(320, ctx.currentTime + 1.0);
+        filter.frequency.exponentialRampToValueAtTime(180, ctx.currentTime + dur);
+
+        const gain = ctx.createGain();
+        gain.gain.setValueAtTime(0.01, ctx.currentTime);
+        gain.gain.linearRampToValueAtTime(0.45, ctx.currentTime + 0.15);
+        gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + dur);
+
+        noise.connect(filter);
+        filter.connect(gain);
+        gain.connect(ctx.destination);
+        noise.start();
+      }
+
+      function tone(freq, endFreq, dur, type = "sine", vol = 0.18) {
+        if (muted) return;
+        ensureCtx();
+        if (!ctx) return;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, ctx.currentTime);
+        if (endFreq) osc.frequency.exponentialRampToValueAtTime(endFreq, ctx.currentTime + dur);
+        gain.gain.setValueAtTime(vol, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + dur);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + dur);
+      }
+
+      function flipper() { tone(260, 110, 0.06, "triangle", 0.22); }
+      function bumper() { tone(620, 1180, 0.11, "sine", 0.2); }
+      function wing() { tone(520, 980, 0.14, "triangle", 0.2); }
+
+      function lose() {
+        if (muted) return;
+        ensureCtx();
+        if (!ctx) return;
+        [330, 311, 293, 240].forEach((f, idx) => {
+          setTimeout(() => tone(f, f * 0.92, 0.19, "sawtooth", 0.13), idx * 165);
+        });
+      }
+
+      function squeak() {
+        const now = Date.now();
+        if (muted || now - lastSqueak < 140) return;
+        lastSqueak = now;
+        tone(1100 + Math.random() * 400, 1650, 0.05, "sine", 0.05);
+      }
+
+      function troll() {
+        if (muted) return;
+        ensureCtx();
+        if (!ctx) return;
+        tone(190, 130, 0.35, "sawtooth", 0.22);
+      }
+
+      return { ensureCtx, toggleMute, flush, flipper, bumper, wing, lose, squeak, troll };
+    })();
+
+    document.getElementById("muteBtn").addEventListener("click", () => SoundFX.toggleMute());
+
+    // ==========================================
+    // 2. BASE DE DATOS DE PROMOS (DE CAJÓN)
     // ==========================================
     const PROMO_TODOS_LOS_DIAS = {
       dayName: "TODOS LOS DÍAS",
@@ -616,18 +861,17 @@
       price: "$279"
     };
 
-    // 1=Lunes, 2=Martes, 3=Miércoles, 4=Jueves, 5=Viernes
     const PROMOS_SEMANA = {
       1: {
         dayName: "LUNES",
         title: "Come Todos los Boneless que Quieras!!",
-        desc: "30 salsas a elegir. ¡También todas las papas horno con Crema de la Casa!",
+        desc: "30 salsas a elegir + todas las papas horno con Crema de la Casa.",
         price: "$239"
       },
       2: {
         dayName: "MARTES",
         title: "Alitas + Cerveza de Barril Ilimitadas!!",
-        desc: "Come todas las Alitas (30 salsas a elegir) y toma toda la Cerveza de Barril (oscura o clara) que quieras. ¡Igual de la papa horno!",
+        desc: "Todas las Alitas (30 salsas) y Cerveza de Barril (oscura o clara) + papa horno.",
         price: "$429"
       },
       3: {
@@ -635,15 +879,12 @@
         title: "Central Towers",
         desc: "Refresca la mitad de semana con nuestras Central Towers.",
         price: "$199",
-        extra: {
-          title: "🎂 ¡Cumpleañero del Mes Come GRATIS!",
-          desc: "Todas las Alitas que quiera en la compra del Come Todo de Alitas de 4 acompañantes. Incluye postre, festejo temático y Mystery Box con regalo sorpresa."
-        }
+        extra: "🎂 Cumpleañero del mes Come GRATIS Todas las Alitas en la compra del Come Todo de 4 acompañantes (incluye postre, festejo temático y Mystery Box)."
       },
       4: {
         dayName: "JUEVES",
         title: "Solo Ellas — Coctelería Ilimitada!!",
-        desc: "Toda la coctelería que quieran: Margaritas Sabores, Daiquiri Sabores, Mojito Clásico, Piña Colada, Paloma y Tequila Sunrise.",
+        desc: "Margaritas y Daiquiri sabores, Mojito Clásico, Piña Colada, Paloma y Tequila Sunrise.",
         price: "$199"
       },
       5: {
@@ -655,23 +896,23 @@
     };
 
     // ==========================================
-    // 2. MENSAJES TROLL DE SEGURIDAD
+    // 3. SEGURIDAD TROLL BLINDADA
     // ==========================================
     const TROLL_MESSAGES = {
       direct: {
         emoji: "🚽",
         title: "¡Buen intento, crack!",
-        msg: "Este link es como el papel de baño: de un solo uso y solo funciona si escaneas el código DENTRO del baño de CENTR☆L WINGS. ¡Nada de pasarse el link por WhatsApp!"
+        msg: "Este link es como el papel de baño: de un solo uso y solo abre si escaneas el código DENTRO del baño de CENTR☆L WINGS. ¡Nada de mandarse el link por WhatsApp!"
       },
       reload: {
         emoji: "🔄",
         title: "¡Ey, tranquilo viejo!",
-        msg: "No se vale darle F5 a la vida ni al baño. Ya recargaste la página y se jaló la cadena. Tendrás que volver a escanear si quieres otra oportunidad."
+        msg: "No se vale darle F5 a la vida ni al baño. Ya recargaste y se jaló la cadena. Tendrás que volver a escanear."
       },
       leave: {
         emoji: "👀",
         title: "¡Te cachamos saliendo!",
-        msg: "En cuanto minimizaste, bloqueaste el cel o te fuiste a WhatsApp se autodestruyó todo. Si se lo querías enseñar a tu mesa, tenías que caminar con la pantalla prendida."
+        msg: "En cuanto minimizaste, cambiaste de app o bloqueaste el cel se borró todo. Si se lo querías enseñar a tu mesa, debías caminar con la pantalla prendida."
       },
       screenshot: {
         emoji: "📸",
@@ -680,22 +921,21 @@
       }
     };
 
-    // ==========================================
-    // 3. SISTEMA DE SEGURIDAD (URL + VISIBILITY)
-    // ==========================================
     const SECRET_PARAM = "acceso";
-    const SECRET_VALUE = "cw_trono"; // URL para tu QR/NFC: ?acceso=cw_trono
+    const SECRET_VALUE = "cw_trono"; // URL para QR/NFC: ?acceso=cw_trono
     let securityArmed = false;
     let isAdminBypass = false;
 
     function triggerTroll(type) {
       if (isAdminBypass) return;
+      SoundFX.troll();
       const data = TROLL_MESSAGES[type] || TROLL_MESSAGES.direct;
       document.getElementById("trollEmoji").textContent = data.emoji;
       document.getElementById("trollTitle").textContent = data.title;
       document.getElementById("trollMsg").textContent = data.msg;
       document.getElementById("trollScreen").style.display = "flex";
       document.getElementById("mainApp").style.display = "none";
+      stopPinball();
       stopArcade();
     }
 
@@ -705,380 +945,609 @@
       const wasActive = sessionStorage.getItem("cw_wc_active");
 
       if (token === SECRET_VALUE) {
-        // Entró escaneando el QR/NFC correctamente -> Borramos rastro de URL
         sessionStorage.setItem("cw_wc_active", "1");
-        const cleanUrl = window.location.pathname;
-        window.history.replaceState({}, document.title, cleanUrl);
+        window.history.replaceState({}, document.title, window.location.pathname);
         securityArmed = true;
       } else if (wasActive === "1") {
-        // Recargó la página después de que se borró el parámetro
         triggerTroll("reload");
         return;
       } else {
-        // Abrió el link sin escanear (o se lo pasaron por WhatsApp)
         triggerTroll("direct");
         return;
       }
 
-      // Detectar cambio de pestaña, minimizar app o bloquear celular
       document.addEventListener("visibilitychange", () => {
-        if (securityArmed && document.hidden) {
-          triggerTroll("leave");
-        }
+        if (securityArmed && document.hidden) triggerTroll("leave");
       });
-
       window.addEventListener("blur", () => {
-        if (securityArmed) {
-          triggerTroll("leave");
-        }
+        if (securityArmed) triggerTroll("leave");
       });
-
-      // Detectar intentos de captura / copia
       window.addEventListener("keyup", (e) => {
         if (securityArmed && (e.key === "PrintScreen" || (e.metaKey && e.shiftKey))) {
           triggerTroll("screenshot");
         }
       });
-
       document.addEventListener("copy", (e) => {
-        if (securityArmed) {
-          e.preventDefault();
-          triggerTroll("screenshot");
-        }
+        if (securityArmed) { e.preventDefault(); triggerTroll("screenshot"); }
       });
     }
 
-    // ==========================================
-    // 4. RELOJ EN VIVO (MARCA DE AGUA ANTI-FOTO)
-    // ==========================================
+    // Reloj en vivo
     function updateClock() {
       const now = new Date();
-      const opts = { weekday: "short", day: "2-digit", month: "short" };
-      const dateStr = now.toLocaleDateString("es-MX", opts).toUpperCase();
-      const timeStr = now.toLocaleTimeString("es-MX", { hour12: false });
-      document.getElementById("liveClock").textContent = `EN VIVO • ${dateStr} • ${timeStr}`;
+      const d = now.toLocaleDateString("es-MX", { weekday: "short", day: "2-digit", month: "short" }).toUpperCase();
+      const t = now.toLocaleTimeString("es-MX", { hour12: false });
+      document.getElementById("liveClock").textContent = `EN VIVO • ${d} • ${t}`;
     }
     setInterval(updateClock, 1000);
     updateClock();
 
     // ==========================================
-    // 5. LÓGICA DE PROMOS POR DÍA
+    // 4. CARGAR PROMOS SEGÚN EL DÍA
     // ==========================================
-    let simulatedDay = null; // null = día real
+    let simulatedDay = null;
 
-    function renderPromosForDay() {
-      const today = simulatedDay !== null ? simulatedDay : new Date().getDay(); // 0=Dom .. 6=Sab
+    function loadDayContent() {
+      const today = simulatedDay !== null ? simulatedDay : new Date().getDay();
       const isWeekend = (today === 0 || today === 6);
 
-      // Reset UI
       const heroBadge = document.getElementById("heroBadge");
       const heroTitle = document.getElementById("heroTitle");
       const heroDesc = document.getElementById("heroDesc");
       const heroPrice = document.getElementById("heroPrice");
       const heroExtra = document.getElementById("heroExtra");
-      heroExtra.innerHTML = "";
 
       if (isWeekend) {
-        // Sábado o Domingo: Protagonista es TODOS LOS DÍAS
-        heroBadge.textContent = today === 6 ? "SÁBADO • PROMO ESTRELLA" : "DOMINGO • PROMO ESTRELLA";
+        heroBadge.textContent = today === 6 ? "SÁBADO • PROMO DE HOY" : "DOMINGO • PROMO DE HOY";
         heroTitle.textContent = PROMO_TODOS_LOS_DIAS.title;
         heroDesc.textContent = PROMO_TODOS_LOS_DIAS.desc;
         heroPrice.textContent = PROMO_TODOS_LOS_DIAS.price;
+        heroExtra.style.display = "none";
       } else {
-        // Lunes a Viernes: Protagonista es la promo de HOY
         const p = PROMOS_SEMANA[today];
-        heroBadge.textContent = `HOY ES ${p.dayName} • PROMO ESTRELLA`;
+        heroBadge.textContent = `HOY ES ${p.dayName}`;
         heroTitle.textContent = p.title;
         heroDesc.textContent = p.desc;
         heroPrice.textContent = p.price;
-
         if (p.extra) {
-          heroExtra.innerHTML = `
-            <div class="extra-promo-box">
-              <strong style="color:#14b362; font-size:1rem;">${p.extra.title}</strong>
-              <p class="card-desc" style="margin-top:4px; font-size:0.88rem;">${p.extra.desc}</p>
-            </div>
-          `;
+          heroExtra.textContent = p.extra;
+          heroExtra.style.display = "block";
+        } else {
+          heroExtra.style.display = "none";
         }
       }
 
-      // Promo secundaria (Todos los días)
       document.getElementById("everydayTitle").textContent = PROMO_TODOS_LOS_DIAS.title;
       document.getElementById("everydayDesc").textContent = PROMO_TODOS_LOS_DIAS.desc;
       document.getElementById("everydayPrice").textContent = PROMO_TODOS_LOS_DIAS.price;
 
-      // Construir lista de los demás días (empezando por mañana)
-      const listContainer = document.getElementById("otherDaysList");
-      listContainer.innerHTML = "";
-      const orderedDays = [];
+      // Otros días en orden empezando por mañana
+      const list = document.getElementById("otherDaysList");
+      list.innerHTML = "";
       for (let i = 1; i <= 7; i++) {
         const d = (today + i) % 7;
         if (PROMOS_SEMANA[d] && d !== today) {
-          orderedDays.push(PROMOS_SEMANA[d]);
+          const item = PROMOS_SEMANA[d];
+          const row = document.createElement("div");
+          row.className = "day-row";
+          row.innerHTML = `
+            <div class="day-row-header">
+              <span class="day-row-name">${item.dayName}</span>
+              <span class="day-row-price">${item.price}</span>
+            </div>
+            <div style="font-weight:700; font-size:0.86rem; margin-bottom:2px;">${item.title}</div>
+            <div class="day-row-desc">${item.desc}</div>
+            ${item.extra ? `<div class="day-row-desc" style="margin-top:4px; color:#16c16b;">${item.extra}</div>` : ""}
+          `;
+          list.appendChild(row);
         }
       }
-
-      orderedDays.forEach((item) => {
-        const div = document.createElement("div");
-        div.className = "day-row";
-        div.innerHTML = `
-          <div class="day-row-header">
-            <span class="day-row-name">${item.dayName}</span>
-            <span class="day-row-price">${item.price}</span>
-          </div>
-          <div style="font-weight:700; font-size:0.9rem; margin-bottom:3px;">${item.title}</div>
-          <div class="day-row-desc">${item.desc}</div>
-          ${item.extra ? `<div class="day-row-desc" style="margin-top:6px; color:#c8d6ce;"><strong>${item.extra.title}:</strong> ${item.extra.desc}</div>` : ""}
-        `;
-        listContainer.appendChild(div);
-      });
-
-      // Reiniciar Fase 1 (Caquitas y Rollo)
-      setupPoopGame(isWeekend);
     }
 
-    // ==========================================
-    // 6. FASE 1: LIMPIAR CAQUITAS + ROLLO DE PAPEL
-    // ==========================================
-    function setupPoopGame(isWeekend) {
-      const grid = document.getElementById("poopGrid");
-      const overlay = document.getElementById("poopOverlay");
-      const heroContent = document.getElementById("heroContent");
-      const tpSection = document.getElementById("tpSection");
-      const tpSliderBox = document.getElementById("tpSliderBox");
-      const tpRange = document.getElementById("tpRange");
-      const everydayCard = document.getElementById("everydayCard");
-      const otherDaysSection = document.getElementById("otherDaysSection");
-      const arcadeLauncher = document.getElementById("arcadeLauncher");
-
-      grid.innerHTML = "";
-      overlay.style.display = "flex";
-      heroContent.classList.remove("revealed");
-      tpSection.style.display = "none";
-      tpSliderBox.style.display = "block";
-      tpRange.value = 0;
-      everydayCard.style.display = "none";
-      otherDaysSection.style.display = "none";
-      arcadeLauncher.style.display = "none";
-      document.getElementById("otherDaysList").style.display = "none";
+    function resetWholeFlow() {
+      stopPinball();
+      stopArcade();
+      document.getElementById("flushSection").style.display = "flex";
+      document.getElementById("pinballSection").style.display = "none";
+      document.getElementById("secondarySection").style.display = "none";
+      document.getElementById("mirrorSection").style.display = "none";
       document.getElementById("arcadeSection").style.display = "none";
-
-      let remaining = 6;
-      const icons = ["💩", "💩", "🪠", "💩", "🧻", "💩"];
-
-      icons.forEach((ico) => {
-        const btn = document.createElement("button");
-        btn.className = "poop-btn";
-        btn.textContent = ico;
-        btn.addEventListener("click", () => {
-          if (btn.classList.contains("cleaned")) return;
-          btn.textContent = "💦";
-          btn.classList.add("cleaned");
-          if (navigator.vibrate) navigator.vibrate(25);
-          remaining--;
-
-          if (remaining <= 0) {
-            setTimeout(() => {
-              overlay.style.display = "none";
-              heroContent.classList.add("revealed");
-              if (navigator.vibrate) navigator.vibrate([40, 30, 60]);
-
-              if (isWeekend) {
-                // En fin de semana ya se mostró Todos los Días, pasamos directo a los demás días + Arcade
-                otherDaysSection.style.display = "block";
-                arcadeLauncher.style.display = "block";
-              } else {
-                tpSection.style.display = "block";
-              }
-            }, 220);
-          }
-        });
-        grid.appendChild(btn);
-      });
+      document.getElementById("chainLine").style.height = "46px";
+      flushed = false;
+      loadDayContent();
     }
 
-    // Rollo de papel deslizante
-    document.getElementById("tpRange").addEventListener("input", (e) => {
-      if (parseInt(e.target.value, 10) >= 95) {
-        if (navigator.vibrate) navigator.vibrate(50);
-        document.getElementById("tpSliderBox").style.display = "none";
-        document.getElementById("everydayCard").style.display = "block";
-        document.getElementById("otherDaysSection").style.display = "block";
-        document.getElementById("arcadeLauncher").style.display = "block";
+    // ==========================================
+    // 5. FASE 1: JALAR LA CADENA DEL BAÑO
+    // ==========================================
+    const chainHandle = document.getElementById("chainHandle");
+    const chainLine = document.getElementById("chainLine");
+    const flushTrack = document.getElementById("flushTrack");
+    let draggingChain = false;
+    let startChainY = 0;
+    let flushed = false;
+
+    function startChainDrag(y) {
+      if (flushed) return;
+      SoundFX.ensureCtx();
+      draggingChain = true;
+      startChainY = y;
+    }
+
+    function moveChainDrag(y) {
+      if (!draggingChain || flushed) return;
+      const delta = Math.max(0, Math.min(115, y - startChainY));
+      chainLine.style.height = (46 + delta) + "px";
+      if (delta >= 98) {
+        flushed = true;
+        draggingChain = false;
+        SoundFX.flush();
+        if (navigator.vibrate) navigator.vibrate([50, 30, 90]);
+        setTimeout(() => {
+          document.getElementById("flushSection").style.display = "none";
+          startPinball();
+        }, 550);
       }
+    }
+
+    function endChainDrag() {
+      if (!flushed) chainLine.style.height = "46px";
+      draggingChain = false;
+    }
+
+    chainHandle.addEventListener("touchstart", (e) => startChainDrag(e.touches[0].clientY), { passive: true });
+    window.addEventListener("touchmove", (e) => { if (draggingChain) moveChainDrag(e.touches[0].clientY); }, { passive: true });
+    window.addEventListener("touchend", endChainDrag);
+
+    chainHandle.addEventListener("mousedown", (e) => startChainDrag(e.clientY));
+    window.addEventListener("mousemove", (e) => { if (draggingChain) moveChainDrag(e.clientY); });
+    window.addEventListener("mouseup", endChainDrag);
+
+    // ==========================================
+    // 6. FASE 2: PINBALL (PROMO DE HOY DE FONDO)
+    // ==========================================
+    const pCanvas = document.getElementById("pinballCanvas");
+    const pCtx = pCanvas.getContext("2d");
+    let pAnimId = null;
+    let pRunning = false;
+    let pScore = 0;
+
+    let ball = { x: 300, y: 120, vx: -2.2, vy: -3.5, r: 9 };
+    let leftPressed = false;
+    let rightPressed = false;
+    let leftAngle = 0.42;
+    let rightAngle = Math.PI - 0.42;
+
+    const bumpers = [
+      { x: 95, y: 110, r: 20, flash: 0 },
+      { x: 245, y: 110, r: 20, flash: 0 },
+      { x: 170, y: 65, r: 17, flash: 0 },
+      { x: 58, y: 245, r: 14, flash: 0 },
+      { x: 282, y: 245, r: 14, flash: 0 }
+    ];
+
+    const walls = [
+      { x1: 0, y1: 335, x2: 88, y2: 392 },
+      { x1: 340, y1: 335, x2: 252, y2: 392 }
+    ];
+
+    function startPinball() {
+      document.getElementById("pinballSection").style.display = "flex";
+      document.getElementById("secondarySection").style.display = "none";
+      pScore = 0;
+      document.getElementById("pinballScore").textContent = "0";
+      ball = { x: 295, y: 170, vx: -(2.5 + Math.random() * 1.6), vy: -6.2, r: 9 };
+      pRunning = true;
+      if (pAnimId) cancelAnimationFrame(pAnimId);
+      loopPinball();
+    }
+
+    function stopPinball() {
+      pRunning = false;
+      if (pAnimId) cancelAnimationFrame(pAnimId);
+    }
+
+    function collideSegment(x1, y1, x2, y2, isFlipper, flipperBoost) {
+      const dx = x2 - x1;
+      const dy = y2 - y1;
+      const lenSq = dx * dx + dy * dy;
+      let t = ((ball.x - x1) * dx + (ball.y - y1) * dy) / lenSq;
+      t = Math.max(0, Math.min(1, t));
+      const cx = x1 + t * dx;
+      const cy = y1 + t * dy;
+      const distX = ball.x - cx;
+      const distY = ball.y - cy;
+      const dist = Math.hypot(distX, distY);
+      const minDist = ball.r + (isFlipper ? 6 : 4);
+
+      if (dist < minDist && dist > 0.001) {
+        const nx = distX / dist;
+        const ny = distY / dist;
+        ball.x = cx + nx * minDist;
+        ball.y = cy + ny * minDist;
+
+        const dot = ball.vx * nx + ball.vy * ny;
+        if (dot < 0) {
+          const bounce = isFlipper ? 0.85 : 0.72;
+          ball.vx -= (1 + bounce) * dot * nx;
+          ball.vy -= (1 + bounce) * dot * ny;
+        }
+        if (isFlipper && flipperBoost) {
+          ball.vy = Math.min(ball.vy, -9.2);
+          ball.vx += (Math.random() - 0.5) * 2.2;
+          SoundFX.flipper();
+        }
+      }
+    }
+
+    function loopPinball() {
+      if (!pRunning) return;
+      pCtx.clearRect(0, 0, pCanvas.width, pCanvas.height);
+
+      // Física de la bola
+      ball.vy += 0.21; // gravedad
+      ball.x += ball.vx;
+      ball.y += ball.vy;
+
+      // Limitar velocidad máxima
+      const speed = Math.hypot(ball.vx, ball.vy);
+      if (speed > 11.5) {
+        ball.vx = (ball.vx / speed) * 11.5;
+        ball.vy = (ball.vy / speed) * 11.5;
+      }
+
+      // Paredes exteriores
+      if (ball.x < ball.r) { ball.x = ball.r; ball.vx = Math.abs(ball.vx) * 0.85; }
+      if (ball.x > pCanvas.width - ball.r) { ball.x = pCanvas.width - ball.r; ball.vx = -Math.abs(ball.vx) * 0.85; }
+      if (ball.y < ball.r) { ball.y = ball.r; ball.vy = Math.abs(ball.vy) * 0.85; }
+
+      // Paredes inclinadas inferiores
+      walls.forEach(w => {
+        collideSegment(w.x1, w.y1, w.x2, w.y2, false, false);
+        pCtx.strokeStyle = "#2f4439";
+        pCtx.lineWidth = 6;
+        pCtx.lineCap = "round";
+        pCtx.beginPath();
+        pCtx.moveTo(w.x1, w.y1);
+        pCtx.lineTo(w.x2, w.y2);
+        pCtx.stroke();
+      });
+
+      // Bumpers
+      bumpers.forEach(b => {
+        const dx = ball.x - b.x;
+        const dy = ball.y - b.y;
+        const dist = Math.hypot(dx, dy);
+        if (dist < ball.r + b.r) {
+          const nx = dx / dist;
+          const ny = dy / dist;
+          ball.x = b.x + nx * (ball.r + b.r + 1);
+          ball.y = b.y + ny * (ball.r + b.r + 1);
+          ball.vx = nx * 7.2;
+          ball.vy = ny * 7.2;
+          b.flash = 8;
+          pScore += 25;
+          document.getElementById("pinballScore").textContent = pScore;
+          SoundFX.bumper();
+          if (navigator.vibrate) navigator.vibrate(18);
+        }
+
+        pCtx.beginPath();
+        pCtx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+        pCtx.fillStyle = b.flash > 0 ? "#16c16b" : "rgba(13, 138, 75, 0.28)";
+        pCtx.fill();
+        pCtx.lineWidth = 2.5;
+        pCtx.strokeStyle = "#16c16b";
+        pCtx.stroke();
+        if (b.flash > 0) b.flash--;
+      });
+
+      // Paletas (Flippers)
+      const targetL = leftPressed ? -0.55 : 0.42;
+      const targetR = rightPressed ? Math.PI + 0.55 : Math.PI - 0.42;
+      const prevL = leftAngle;
+      const prevR = rightAngle;
+      leftAngle += (targetL - leftAngle) * 0.42;
+      rightAngle += (targetR - rightAngle) * 0.42;
+
+      const fLen = 64;
+      const lx1 = 88, ly1 = 392;
+      const lx2 = lx1 + Math.cos(leftAngle) * fLen;
+      const ly2 = ly1 + Math.sin(leftAngle) * fLen;
+
+      const rx1 = 252, ry1 = 392;
+      const rx2 = rx1 + Math.cos(rightAngle) * fLen;
+      const ry2 = ry1 + Math.sin(rightAngle) * fLen;
+
+      collideSegment(lx1, ly1, lx2, ly2, true, leftAngle < prevL - 0.03);
+      collideSegment(rx1, ry1, rx2, ry2, true, rightAngle > prevR + 0.03);
+
+      // Dibujar flippers
+      pCtx.strokeStyle = "#16c16b";
+      pCtx.lineWidth = 11;
+      pCtx.lineCap = "round";
+      pCtx.beginPath(); pCtx.moveTo(lx1, ly1); pCtx.lineTo(lx2, ly2); pCtx.stroke();
+      pCtx.beginPath(); pCtx.moveTo(rx1, ry1); pCtx.lineTo(rx2, ry2); pCtx.stroke();
+
+      // Dibujar bola metálica
+      pCtx.beginPath();
+      pCtx.arc(ball.x, ball.y, ball.r, 0, Math.PI * 2);
+      pCtx.fillStyle = "#ffffff";
+      pCtx.fill();
+      pCtx.lineWidth = 2;
+      pCtx.strokeStyle = "#16c16b";
+      pCtx.stroke();
+
+      // ¿Perdió la bola? -> Mostrar Promo Secundaria (Todos los Días)
+      if (ball.y > pCanvas.height + 16) {
+        pRunning = false;
+        SoundFX.lose();
+        if (navigator.vibrate) navigator.vibrate([70, 40, 70]);
+        document.getElementById("pinballLostMsg").textContent =
+          `¡Se fue por el drenaje! 🚽 Hiciste ${pScore} pts — pero igual te revelamos la promo de TODOS LOS DÍAS:`;
+        document.getElementById("secondarySection").style.display = "flex";
+        document.getElementById("secondarySection").scrollIntoView({ behavior: "smooth" });
+        return;
+      }
+
+      pAnimId = requestAnimationFrame(loopPinball);
+    }
+
+    // Controles Flippers (Touch + Mouse + Teclado)
+    function bindFlipper(btnId, isLeft) {
+      const btn = document.getElementById(btnId);
+      const onDown = (e) => {
+        e.preventDefault();
+        if (isLeft) leftPressed = true; else rightPressed = true;
+        btn.classList.add("active");
+        SoundFX.flipper();
+      };
+      const onUp = () => {
+        if (isLeft) leftPressed = false; else rightPressed = false;
+        btn.classList.remove("active");
+      };
+      btn.addEventListener("touchstart", onDown, { passive: false });
+      btn.addEventListener("touchend", onUp);
+      btn.addEventListener("mousedown", onDown);
+      window.addEventListener("mouseup", onUp);
+    }
+    bindFlipper("leftFlipperBtn", true);
+    bindFlipper("rightFlipperBtn", false);
+
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowLeft" || e.key === "a") leftPressed = true;
+      if (e.key === "ArrowRight" || e.key === "d") rightPressed = true;
+    });
+    window.addEventListener("keyup", (e) => {
+      if (e.key === "ArrowLeft" || e.key === "a") leftPressed = false;
+      if (e.key === "ArrowRight" || e.key === "d") rightPressed = false;
     });
 
-    // Toggle ver otros días
-    document.getElementById("toggleOthersBtn").addEventListener("click", () => {
-      const list = document.getElementById("otherDaysList");
-      const isHidden = list.style.display === "none";
-      list.style.display = isHidden ? "block" : "none";
-      document.getElementById("toggleOthersBtn").textContent = isHidden
-        ? "🔼 Ocultar los demás días"
-        : "📅 Ver promos de los demás días";
+    document.getElementById("replayPinballBtn").addEventListener("click", () => {
+      startPinball();
+      document.getElementById("pinballSection").scrollIntoView({ behavior: "smooth" });
     });
 
     // ==========================================
-    // 7. FASE 2: MODO ARCADE (DIFICULTAD CRECIENTE)
+    // 7. FASE 4: ESPEJO EMPAÑADO (OTROS DÍAS)
     // ==========================================
-    const canvas = document.getElementById("arcadeCanvas");
-    const ctx = canvas.getContext("2d");
-    let arcadeAnimId = null;
-    let arcadeRunning = false;
-    let playerX = 180;
-    let score = 0;
-    let bestScore = 0;
-    let level = 1;
-    let items = [];
-    let startTime = 0;
-    let spawnTimer = 0;
+    const mCanvas = document.getElementById("mirrorCanvas");
+    const mCtx = mCanvas.getContext("2d");
+    let wipingMirror = false;
+    let mirrorCleared = false;
+    let wipeStrokes = 0;
+
+    function initMirrorFog() {
+      const frame = document.getElementById("mirrorFrame");
+      mCanvas.width = frame.offsetWidth;
+      mCanvas.height = frame.offsetHeight;
+      mCanvas.style.opacity = "1";
+      mCanvas.style.pointerEvents = "auto";
+      mirrorCleared = false;
+      wipeStrokes = 0;
+      document.getElementById("startArcadeBtn").style.display = "none";
+      document.getElementById("mirrorTip").textContent = "🪞 Frota el espejo empañado con tu dedo para ver los demás días";
+
+      // Capa de vapor de baño
+      mCtx.globalCompositeOperation = "source-over";
+      const grad = mCtx.createLinearGradient(0, 0, mCanvas.width, mCanvas.height);
+      grad.addColorStop(0, "rgba(195, 212, 204, 0.96)");
+      grad.addColorStop(0.5, "rgba(165, 185, 175, 0.97)");
+      grad.addColorStop(1, "rgba(185, 202, 194, 0.96)");
+      mCtx.fillStyle = grad;
+      mCtx.fillRect(0, 0, mCanvas.width, mCanvas.height);
+
+      // Gotitas decorativas de vapor
+      mCtx.fillStyle = "rgba(255, 255, 255, 0.25)";
+      for (let i = 0; i < 45; i++) {
+        mCtx.beginPath();
+        mCtx.arc(Math.random() * mCanvas.width, Math.random() * mCanvas.height, 2 + Math.random() * 4, 0, Math.PI * 2);
+        mCtx.fill();
+      }
+
+      // Texto en el vapor
+      mCtx.fillStyle = "rgba(20, 35, 28, 0.55)";
+      mCtx.font = "bold 20px sans-serif";
+      mCtx.textAlign = "center";
+      mCtx.fillText("☁️ ESPEJO EMPAÑADO ☁️", mCanvas.width / 2, mCanvas.height / 2 - 10);
+      mCtx.font = "14px sans-serif";
+      mCtx.fillText("Talla aquí con tu dedo", mCanvas.width / 2, mCanvas.height / 2 + 18);
+    }
+
+    function wipeAt(clientX, clientY) {
+      if (mirrorCleared) return;
+      const rect = mCanvas.getBoundingClientRect();
+      const x = clientX - rect.left;
+      const y = clientY - rect.top;
+
+      mCtx.globalCompositeOperation = "destination-out";
+      mCtx.beginPath();
+      mCtx.arc(x, y, 30, 0, Math.PI * 2);
+      mCtx.fill();
+
+      SoundFX.squeak();
+      wipeStrokes++;
+
+      // Al limpiar suficiente área, se despeja completo para lectura cómoda
+      if (wipeStrokes > 42) {
+        mirrorCleared = true;
+        mCanvas.style.opacity = "0";
+        mCanvas.style.pointerEvents = "none";
+        document.getElementById("mirrorTip").textContent = "✨ ¡Espejo limpio! Ya conoces toda la semana en CENTR☆L WINGS";
+        document.getElementById("startArcadeBtn").style.display = "block";
+        if (navigator.vibrate) navigator.vibrate(40);
+      }
+    }
+
+    mCanvas.addEventListener("touchstart", (e) => { wipingMirror = true; wipeAt(e.touches[0].clientX, e.touches[0].clientY); }, { passive: false });
+    mCanvas.addEventListener("touchmove", (e) => { e.preventDefault(); if (wipingMirror) wipeAt(e.touches[0].clientX, e.touches[0].clientY); }, { passive: false });
+    window.addEventListener("touchend", () => { wipingMirror = false; });
+
+    mCanvas.addEventListener("mousedown", (e) => { wipingMirror = true; wipeAt(e.clientX, e.clientY); });
+    mCanvas.addEventListener("mousemove", (e) => { if (wipingMirror) wipeAt(e.clientX, e.clientY); });
+    window.addEventListener("mouseup", () => { wipingMirror = false; });
+
+    document.getElementById("openMirrorBtn").addEventListener("click", () => {
+      document.getElementById("mirrorSection").style.display = "flex";
+      setTimeout(() => {
+        initMirrorFog();
+        document.getElementById("mirrorSection").scrollIntoView({ behavior: "smooth" });
+      }, 60);
+    });
+
+    // ==========================================
+    // 8. FASE 5: ARCADE 💩 ESQUIVA EL BAÑO
+    // ==========================================
+    const aCanvas = document.getElementById("arcadeCanvas");
+    const aCtx = aCanvas.getContext("2d");
+    let aAnimId = null;
+    let aRunning = false;
+    let poopX = 180;
+    let aScore = 0;
+    let aBest = 0;
+    let aLevel = 1;
+    let aItems = [];
+    let aStartTime = 0;
+    let aSpawnTimer = 0;
+
+    const BATHROOM_HAZARDS = ["🪠", "🧻", "🧼", "🪥", "🧽"];
 
     function startArcade() {
-      document.getElementById("arcadeLauncher").style.display = "none";
       document.getElementById("arcadeSection").style.display = "flex";
       document.getElementById("restartArcadeBtn").style.display = "none";
+      document.getElementById("arcadeSection").scrollIntoView({ behavior: "smooth" });
 
-      playerX = canvas.width / 2;
-      score = 0;
-      level = 1;
-      items = [];
-      startTime = Date.now();
-      spawnTimer = 0;
-      arcadeRunning = true;
+      poopX = aCanvas.width / 2;
+      aScore = 0;
+      aLevel = 1;
+      aItems = [];
+      aStartTime = Date.now();
+      aSpawnTimer = 0;
+      aRunning = true;
 
-      document.getElementById("scoreVal").textContent = "0";
-      document.getElementById("levelVal").textContent = "1";
-
-      if (arcadeAnimId) cancelAnimationFrame(arcadeAnimId);
+      document.getElementById("arcadeScore").textContent = "0";
+      document.getElementById("arcadeLevel").textContent = "1";
+      if (aAnimId) cancelAnimationFrame(aAnimId);
       loopArcade();
     }
 
     function stopArcade() {
-      arcadeRunning = false;
-      if (arcadeAnimId) cancelAnimationFrame(arcadeAnimId);
-    }
-
-    function drawHollowStar(cx, cy, outerR, innerR) {
-      ctx.save();
-      ctx.beginPath();
-      for (let i = 0; i < 10; i++) {
-        const r = i % 2 === 0 ? outerR : innerR;
-        const angle = (Math.PI / 5) * i - Math.PI / 2;
-        const x = cx + Math.cos(angle) * r;
-        const y = cy + Math.sin(angle) * r;
-        if (i === 0) ctx.moveTo(x, y);
-        else ctx.lineTo(x, y);
-      }
-      ctx.closePath();
-      ctx.strokeStyle = "#14b362";
-      ctx.lineWidth = 3;
-      ctx.stroke();
-      ctx.restore();
+      aRunning = false;
+      if (aAnimId) cancelAnimationFrame(aAnimId);
     }
 
     function loopArcade() {
-      if (!arcadeRunning) return;
+      if (!aRunning) return;
 
-      const elapsedSec = (Date.now() - startTime) / 1000;
-      level = Math.floor(elapsedSec / 5) + 1;
-      document.getElementById("levelVal").textContent = level;
+      const elapsed = (Date.now() - aStartTime) / 1000;
+      aLevel = Math.floor(elapsed / 5) + 1;
+      document.getElementById("arcadeLevel").textContent = aLevel;
 
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      aCtx.clearRect(0, 0, aCanvas.width, aCanvas.height);
 
       // Spawner con dificultad creciente
-      spawnTimer++;
-      const spawnRate = Math.max(14, 42 - level * 4);
-      if (spawnTimer >= spawnRate) {
-        spawnTimer = 0;
-        const isWing = Math.random() < 0.28;
-        items.push({
-          x: 24 + Math.random() * (canvas.width - 48),
+      aSpawnTimer++;
+      const spawnEvery = Math.max(12, 38 - aLevel * 3);
+      if (aSpawnTimer >= spawnEvery) {
+        aSpawnTimer = 0;
+        const isWing = Math.random() < 0.22;
+        const emoji = isWing
+          ? "🍗"
+          : BATHROOM_HAZARDS[Math.floor(Math.random() * BATHROOM_HAZARDS.length)];
+        aItems.push({
+          x: 24 + Math.random() * (aCanvas.width - 48),
           y: -20,
-          speed: 2.6 + level * 0.65 + Math.random() * 1.2,
-          type: isWing ? "wing" : "bad",
-          emoji: isWing ? "🍗" : (Math.random() < 0.7 ? "💩" : "🪠")
+          speed: 2.8 + aLevel * 0.65 + Math.random() * 1.2,
+          type: isWing ? "wing" : "hazard",
+          emoji
         });
       }
 
-      // Dibujar jugador (Estrella hueca CW)
-      const playerY = canvas.height - 36;
-      drawHollowStar(playerX, playerY, 19, 8);
+      // Jugador: Emoji 💩
+      const poopY = aCanvas.height - 34;
+      aCtx.font = "34px Arial";
+      aCtx.textAlign = "center";
+      aCtx.textBaseline = "middle";
+      aCtx.fillText("💩", poopX, poopY);
 
-      // Actualizar y dibujar objetos
-      ctx.font = "28px Arial";
-      ctx.textAlign = "center";
-      ctx.textBaseline = "middle";
-
-      for (let i = items.length - 1; i >= 0; i--) {
-        const it = items[i];
+      // Objetos cayendo
+      aCtx.font = "28px Arial";
+      for (let i = aItems.length - 1; i >= 0; i--) {
+        const it = aItems[i];
         it.y += it.speed;
-        ctx.fillText(it.emoji, it.x, it.y);
+        aCtx.fillText(it.emoji, it.x, it.y);
 
-        // Colisión
-        const dx = it.x - playerX;
-        const dy = it.y - playerY;
-        const dist = Math.hypot(dx, dy);
-
+        const dist = Math.hypot(it.x - poopX, it.y - poopY);
         if (dist < 28) {
           if (it.type === "wing") {
-            score += 10;
+            aScore += 15;
+            SoundFX.wing();
             if (navigator.vibrate) navigator.vibrate(20);
-            items.splice(i, 1);
+            aItems.splice(i, 1);
           } else {
-            // Game Over
+            SoundFX.lose();
             if (navigator.vibrate) navigator.vibrate([80, 40, 80]);
-            gameOverArcade();
+            aRunning = false;
+            aCtx.fillStyle = "rgba(0,0,0,0.8)";
+            aCtx.fillRect(0, 0, aCanvas.width, aCanvas.height);
+            aCtx.fillStyle = "#16c16b";
+            aCtx.font = "bold 22px sans-serif";
+            aCtx.fillText(`¡TE ATRAPÓ EL ${it.emoji}!`, aCanvas.width / 2, aCanvas.height / 2 - 18);
+            aCtx.fillStyle = "#ffffff";
+            aCtx.font = "16px sans-serif";
+            aCtx.fillText(`Puntaje: ${aScore} pts (Nivel ${aLevel})`, aCanvas.width / 2, aCanvas.height / 2 + 16);
+            document.getElementById("restartArcadeBtn").style.display = "block";
             return;
           }
-        } else if (it.y > canvas.height + 25) {
-          if (it.type === "bad") score += 1;
-          items.splice(i, 1);
+        } else if (it.y > aCanvas.height + 24) {
+          if (it.type === "hazard") aScore += 2;
+          aItems.splice(i, 1);
         }
       }
 
-      document.getElementById("scoreVal").textContent = score;
-      if (score > bestScore) {
-        bestScore = score;
-        document.getElementById("bestVal").textContent = bestScore;
+      document.getElementById("arcadeScore").textContent = aScore;
+      if (aScore > aBest) {
+        aBest = aScore;
+        document.getElementById("arcadeBest").textContent = aBest;
       }
 
-      arcadeAnimId = requestAnimationFrame(loopArcade);
+      aAnimId = requestAnimationFrame(loopArcade);
     }
 
-    function gameOverArcade() {
-      arcadeRunning = false;
-      ctx.fillStyle = "rgba(0,0,0,0.78)";
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-      ctx.fillStyle = "#14b362";
-      ctx.font = "bold 24px sans-serif";
-      ctx.fillText("¡TE CAYÓ LA CAQUITA!", canvas.width / 2, canvas.height / 2 - 20);
-      ctx.fillStyle = "#ffffff";
-      ctx.font = "16px sans-serif";
-      ctx.fillText(`Puntaje final: ${score} pts (Nivel ${level})`, canvas.width / 2, canvas.height / 2 + 16);
-      document.getElementById("restartArcadeBtn").style.display = "block";
+    function movePoop(clientX) {
+      const rect = aCanvas.getBoundingClientRect();
+      const x = (clientX - rect.left) * (aCanvas.width / rect.width);
+      poopX = Math.max(24, Math.min(aCanvas.width - 24, x));
     }
 
-    function movePlayerFromEvent(clientX) {
-      const rect = canvas.getBoundingClientRect();
-      const scaleX = canvas.width / rect.width;
-      const x = (clientX - rect.left) * scaleX;
-      playerX = Math.max(22, Math.min(canvas.width - 22, x));
-    }
-
-    canvas.addEventListener("touchmove", (e) => {
-      e.preventDefault();
-      movePlayerFromEvent(e.touches[0].clientX);
-    }, { passive: false });
-
-    canvas.addEventListener("mousemove", (e) => {
-      if (arcadeRunning) movePlayerFromEvent(e.clientX);
-    });
+    aCanvas.addEventListener("touchmove", (e) => { e.preventDefault(); movePoop(e.touches[0].clientX); }, { passive: false });
+    aCanvas.addEventListener("mousemove", (e) => { if (aRunning) movePoop(e.clientX); });
 
     document.getElementById("startArcadeBtn").addEventListener("click", startArcade);
     document.getElementById("restartArcadeBtn").addEventListener("click", startArcade);
 
     // ==========================================
-    // 8. PANEL SECRETO ADMIN (5 TOQUES EN LOGO)
+    // 9. PANEL SECRETO ADMIN (5 TOQUES EN LOGO)
     // ==========================================
     let tapCount = 0;
     let tapTimer = null;
@@ -1105,16 +1574,16 @@
       document.getElementById("trollScreen").style.display = "none";
       document.getElementById("mainApp").style.display = "flex";
       document.getElementById("adminModal").style.display = "none";
-      renderPromosForDay();
+      resetWholeFlow();
     });
 
     document.getElementById("adminCloseBtn").addEventListener("click", () => {
       document.getElementById("adminModal").style.display = "none";
     });
 
-    // Inicializar todo
+    // Arrancar
     initSecurity();
-    renderPromosForDay();
+    loadDayContent();
   </script>
 </body>
 </html>
