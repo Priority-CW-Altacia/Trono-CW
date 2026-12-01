@@ -6,14 +6,16 @@
   <title>CENTR☆L WINGS | El Secreto del Trono</title>
   <style>
     :root {
-      --bg-dark: #090b0a;
-      --bg-card: #121714;
-      --bg-card-alt: #181f1b;
-      --wimbledon: #0d8a4b;
-      --wimbledon-bright: #16c16b;
-      --border-solid: #28352e;
+      /* Paleta Verde Jade Mate (Baños Central Wings) */
+      --jade-bg: #1d4d3e;
+      --jade-deep: #14392e;
+      --jade-card: #164033;
+      --jade-card-alt: #123329;
+      --jade-border: #2f6e59;
+      --jade-accent: #52c997;
+      --jade-btn: #0f2e24;
       --text-main: #f4f7f5;
-      --text-muted: #98a89f;
+      --text-muted: #b7cfc5;
     }
 
     * {
@@ -31,16 +33,46 @@
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: linear-gradient(160deg, #080a09 0%, #111714 100%);
+      /* Verde jade mate sólido con micro-textura sutil de muro/azulejo mate */
+      background-color: var(--jade-bg);
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.022) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.022) 1px, transparent 1px);
+      background-size: 36px 36px;
       color: var(--text-main);
       min-height: 100vh;
       overflow-x: hidden;
       display: flex;
       flex-direction: column;
       align-items: center;
+      position: relative;
     }
 
-    /* Header fijo con Logo + Botón Mute */
+    /* Marca de agua viva en movimiento (Anti-Captura) */
+    .floating-watermark {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 50;
+      overflow: hidden;
+      opacity: 0.14;
+    }
+
+    .watermark-star {
+      position: absolute;
+      width: 44px;
+      height: 44px;
+      object-fit: contain;
+      animation: driftWatermark 11s linear infinite alternate;
+    }
+
+    @keyframes driftWatermark {
+      0%   { transform: translate(12vw, 18vh) rotate(0deg); }
+      50%  { transform: translate(72vw, 48vh) rotate(180deg); }
+      100% { transform: translate(18vw, 78vh) rotate(360deg); }
+    }
+
+    /* Header fijo con PNG Real + Botón Mute */
     .top-bar {
       width: 100%;
       max-width: 480px;
@@ -48,8 +80,8 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      border-bottom: 1px solid var(--border-solid);
-      background: rgba(9, 11, 10, 0.94);
+      border-bottom: 1.5px solid var(--jade-border);
+      background: var(--jade-deep);
       position: sticky;
       top: 0;
       z-index: 30;
@@ -61,37 +93,30 @@
       align-items: center;
       justify-content: center;
       position: relative;
+      min-height: 44px;
     }
 
-    .brand-logo {
+    .brand-logo-wrap {
       display: flex;
-      flex-direction: column;
       align-items: center;
-      line-height: 1;
+      justify-content: center;
       cursor: pointer;
     }
 
-    .brand-top {
-      display: inline-flex;
-      align-items: center;
-      font-size: 1.5rem;
+    .brand-logo-img {
+      height: 36px;
+      width: auto;
+      max-width: 220px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .brand-fallback {
+      display: none;
+      font-size: 1.25rem;
       font-weight: 900;
       letter-spacing: 3px;
-      color: var(--wimbledon-bright);
-    }
-
-    .brand-bottom {
-      font-size: 1.05rem;
-      font-weight: 800;
-      letter-spacing: 6px;
       color: #ffffff;
-      margin-top: 2px;
-    }
-
-    .star-svg {
-      width: 22px;
-      height: 22px;
-      margin: 0 2px;
     }
 
     .mute-btn {
@@ -99,8 +124,8 @@
       right: 0;
       top: 50%;
       transform: translateY(-50%);
-      background: #151c18;
-      border: 1.5px solid var(--border-solid);
+      background: var(--jade-card);
+      border: 1.5px solid var(--jade-border);
       color: #fff;
       width: 40px;
       height: 40px;
@@ -113,35 +138,34 @@
     }
 
     .mute-btn.muted {
-      border-color: #552b2b;
-      opacity: 0.75;
+      border-color: #874747;
+      opacity: 0.72;
     }
 
     .live-watermark {
       margin-top: 8px;
       font-size: 0.7rem;
       letter-spacing: 1px;
-      color: var(--text-muted);
-      background: #131916;
-      border: 1px solid var(--border-solid);
-      padding: 3px 10px;
+      color: var(--text-main);
+      background: var(--jade-card-alt);
+      border: 1px solid var(--jade-border);
+      padding: 4px 12px;
       border-radius: 999px;
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
     }
 
-    .live-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--wimbledon-bright);
-      animation: pulse 1.2s infinite;
+    .live-star-mini {
+      width: 13px;
+      height: 13px;
+      object-fit: contain;
+      animation: spinSlow 4s linear infinite;
     }
 
-    @keyframes pulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.3; transform: scale(0.8); }
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
     }
 
     /* Contenedor Principal */
@@ -153,11 +177,13 @@
       display: flex;
       flex-direction: column;
       gap: 16px;
+      position: relative;
+      z-index: 2;
     }
 
     .card {
-      background: var(--bg-card);
-      border: 1.5px solid var(--border-solid);
+      background: var(--jade-card);
+      border: 1.5px solid var(--jade-border);
       border-radius: 16px;
       padding: 16px;
       position: relative;
@@ -165,9 +191,12 @@
     }
 
     .badge-day {
-      display: inline-block;
-      background: var(--wimbledon);
-      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--jade-deep);
+      color: #ffffff;
+      border: 1px solid var(--jade-accent);
       font-size: 0.72rem;
       font-weight: 800;
       letter-spacing: 1.4px;
@@ -181,13 +210,13 @@
       font-size: 1.18rem;
       font-weight: 800;
       margin-bottom: 6px;
-      color: #fff;
+      color: #ffffff;
     }
 
     .card-desc {
       font-size: 0.9rem;
       line-height: 1.42;
-      color: #d4dfd8;
+      color: #e0efe8;
     }
 
     .price-tag {
@@ -195,10 +224,10 @@
       margin-top: 10px;
       font-size: 1.5rem;
       font-weight: 900;
-      color: var(--wimbledon-bright);
-      background: rgba(13, 138, 75, 0.16);
-      border: 1.5px solid var(--wimbledon);
-      padding: 3px 12px;
+      color: #ffffff;
+      background: var(--jade-deep);
+      border: 1.5px solid var(--jade-accent);
+      padding: 3px 14px;
       border-radius: 10px;
     }
 
@@ -209,9 +238,9 @@
       font-size: 0.95rem;
       font-weight: 800;
       letter-spacing: 0.5px;
-      border: 1.5px solid var(--wimbledon);
-      background: var(--wimbledon);
-      color: #fff;
+      border: 1.5px solid var(--jade-accent);
+      background: var(--jade-deep);
+      color: #ffffff;
       cursor: pointer;
     }
 
@@ -219,7 +248,8 @@
 
     .btn-outline {
       background: transparent;
-      color: var(--wimbledon-bright);
+      border-color: var(--jade-border);
+      color: #e4f2ec;
     }
 
     /* ==========================================
@@ -237,8 +267,8 @@
     .flush-track {
       width: 84px;
       height: 220px;
-      background: #0b0e0c;
-      border: 2px solid var(--border-solid);
+      background: var(--jade-deep);
+      border: 2px solid var(--jade-border);
       border-radius: 42px;
       position: relative;
       display: flex;
@@ -252,8 +282,8 @@
       width: 6px;
       background: repeating-linear-gradient(
         to bottom,
-        #bfc9c3 0px, #bfc9c3 5px,
-        #4e5953 5px, #4e5953 9px
+        #d8e3de 0px, #d8e3de 5px,
+        #5b786d 5px, #5b786d 9px
       );
       height: 46px;
       border-radius: 3px;
@@ -264,15 +294,14 @@
       width: 58px;
       height: 58px;
       border-radius: 50%;
-      background: linear-gradient(145deg, #e2e8e4, #8b9991);
-      border: 3px solid var(--wimbledon);
-      color: #090b0a;
+      background: #e6efeb;
+      border: 3px solid var(--jade-accent);
+      color: #102a22;
       font-size: 1.6rem;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: grab;
-      box-shadow: 0 6px 16px rgba(0,0,0,0.6);
       touch-action: none;
     }
 
@@ -280,7 +309,7 @@
 
     .flush-hint {
       font-size: 0.84rem;
-      color: var(--wimbledon-bright);
+      color: var(--jade-accent);
       font-weight: 700;
       animation: bounceDown 1.3s infinite;
     }
@@ -304,8 +333,8 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      background: var(--bg-card-alt);
-      border: 1px solid var(--border-solid);
+      background: var(--jade-deep);
+      border: 1.5px solid var(--jade-border);
       padding: 8px 14px;
       border-radius: 10px;
       font-size: 0.85rem;
@@ -316,13 +345,12 @@
       position: relative;
       width: 100%;
       aspect-ratio: 340 / 440;
-      background: #0a0e0c;
-      border: 2px solid var(--wimbledon);
+      background: var(--jade-card-alt);
+      border: 2px solid var(--jade-accent);
       border-radius: 16px;
       overflow: hidden;
     }
 
-    /* Promo de HOY integrada en el fondo del Pinball */
     .pinball-bg-promo {
       position: absolute;
       inset: 14px 16px 86px 16px;
@@ -333,42 +361,33 @@
       text-align: center;
       pointer-events: none;
       z-index: 1;
-      opacity: 0.92;
-    }
-
-    .pinball-bg-promo .badge-day {
-      font-size: 0.68rem;
-      margin-bottom: 6px;
     }
 
     .pinball-bg-promo h2 {
       font-size: 1.15rem;
       font-weight: 900;
       color: #ffffff;
-      text-shadow: 0 2px 10px rgba(0,0,0,0.9);
       margin-bottom: 5px;
     }
 
     .pinball-bg-promo p {
       font-size: 0.8rem;
-      color: #cfe0d6;
+      color: #d9ebe3;
       line-height: 1.35;
       max-width: 260px;
-      text-shadow: 0 1px 6px rgba(0,0,0,0.9);
     }
 
     .pinball-bg-promo .price-tag {
       font-size: 1.45rem;
       margin-top: 8px;
-      background: rgba(9, 11, 10, 0.78);
     }
 
     .pinball-bg-extra {
       margin-top: 8px;
       font-size: 0.72rem;
-      color: #16c16b;
-      background: rgba(9, 11, 10, 0.75);
-      border: 1px dashed var(--wimbledon);
+      color: #ffffff;
+      background: rgba(15, 46, 36, 0.88);
+      border: 1px dashed var(--jade-accent);
       padding: 5px 8px;
       border-radius: 8px;
       max-width: 265px;
@@ -393,8 +412,8 @@
     .flipper-btn {
       padding: 15px;
       border-radius: 12px;
-      background: #16201b;
-      border: 2px solid var(--wimbledon);
+      background: var(--jade-deep);
+      border: 2px solid var(--jade-accent);
       color: #fff;
       font-weight: 900;
       font-size: 0.95rem;
@@ -404,7 +423,8 @@
     }
 
     .flipper-btn:active, .flipper-btn.active {
-      background: var(--wimbledon);
+      background: var(--jade-accent);
+      color: #0e2920;
       transform: scale(0.97);
     }
 
@@ -419,14 +439,14 @@
     }
 
     .pinball-lost-banner {
-      background: rgba(22, 193, 107, 0.12);
-      border: 1px solid var(--wimbledon);
+      background: var(--jade-deep);
+      border: 1.5px solid var(--jade-accent);
       border-radius: 10px;
       padding: 10px 12px;
       font-size: 0.86rem;
       font-weight: 700;
       text-align: center;
-      color: #d9efe3;
+      color: #ffffff;
     }
 
     /* ==========================================
@@ -441,12 +461,11 @@
 
     .mirror-frame {
       position: relative;
-      border: 5px solid #49564f;
+      border: 5px solid #486b5e;
       border-radius: 18px;
-      background: linear-gradient(145deg, #161d19, #0c100e);
+      background: var(--jade-deep);
       overflow: hidden;
       min-height: 360px;
-      box-shadow: inset 0 0 24px rgba(0,0,0,0.8);
     }
 
     .mirror-content {
@@ -457,8 +476,8 @@
     }
 
     .day-row {
-      background: rgba(10, 14, 12, 0.82);
-      border: 1px solid var(--border-solid);
+      background: var(--jade-card);
+      border: 1px solid var(--jade-border);
       border-radius: 10px;
       padding: 10px 12px;
     }
@@ -474,7 +493,7 @@
       font-weight: 900;
       font-size: 0.82rem;
       letter-spacing: 1px;
-      color: var(--wimbledon-bright);
+      color: var(--jade-accent);
     }
 
     .day-row-price {
@@ -485,7 +504,7 @@
 
     .day-row-desc {
       font-size: 0.8rem;
-      color: #c2cfc8;
+      color: #d3e5dd;
       line-height: 1.35;
     }
 
@@ -501,8 +520,8 @@
     }
 
     .mirror-tip {
-      font-size: 0.82rem;
-      color: var(--wimbledon-bright);
+      font-size: 0.84rem;
+      color: #ffffff;
       text-align: center;
       font-weight: 700;
     }
@@ -520,8 +539,8 @@
     #arcadeCanvas {
       width: 100%;
       height: 350px;
-      background: #080b09;
-      border: 2px solid var(--wimbledon);
+      background: var(--jade-deep);
+      border: 2px solid var(--jade-accent);
       border-radius: 14px;
       touch-action: none;
       display: block;
@@ -547,7 +566,7 @@
     .troll-title {
       font-size: 1.4rem;
       font-weight: 900;
-      color: var(--wimbledon-bright);
+      color: var(--jade-accent);
       margin-bottom: 10px;
       text-transform: uppercase;
     }
@@ -558,12 +577,12 @@
       max-width: 340px;
       margin-bottom: 22px;
     }
-    .troll-footer { font-size: 0.76rem; color: #5b6961; }
+    .troll-footer { font-size: 0.76rem; color: #6c8077; }
 
     #adminModal {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.9);
+      background: rgba(0, 0, 0, 0.88);
       z-index: 10000;
       display: none;
       align-items: center;
@@ -572,8 +591,8 @@
     }
 
     .admin-box {
-      background: #131916;
-      border: 1.5px solid var(--wimbledon);
+      background: var(--jade-deep);
+      border: 1.5px solid var(--jade-accent);
       border-radius: 16px;
       padding: 20px;
       width: 100%;
@@ -587,9 +606,9 @@
       width: 100%;
       padding: 10px;
       border-radius: 8px;
-      background: #090c0a;
+      background: #0d261e;
       color: #fff;
-      border: 1px solid var(--border-solid);
+      border: 1px solid var(--jade-border);
     }
 
     @keyframes fadeIn {
@@ -598,25 +617,29 @@
     }
   </style>
 </head>
-<body>
+<body oncontextmenu="return false;">
+
+  <!-- Marca de agua viva en movimiento (Icono_EstrellaCW_BCO.png) -->
+  <div class="floating-watermark">
+    <img src="Icono_EstrellaCW_BCO.png" alt="" class="watermark-star" onerror="this.style.display='none'" />
+  </div>
 
   <!-- Header -->
   <header class="top-bar">
     <div class="top-row">
-      <div class="brand-logo" id="secretLogoTrigger">
-        <div class="brand-top">
-          CENTR
-          <svg class="star-svg" viewBox="0 0 24 24" fill="none" stroke="#16c16b" stroke-width="2.1" stroke-linejoin="round">
-            <polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26" />
-          </svg>
-          L
-        </div>
-        <div class="brand-bottom">WINGS</div>
+      <div class="brand-logo-wrap" id="secretLogoTrigger">
+        <img
+          src="CW_BCO_HORIZONTAL.png"
+          alt="CENTRAL WINGS"
+          class="brand-logo-img"
+          onerror="this.style.display='none'; document.getElementById('brandFallbackTop').style.display='block';"
+        />
+        <span class="brand-fallback" id="brandFallbackTop">CENTR☆L WINGS</span>
       </div>
       <button class="mute-btn" id="muteBtn" title="Activar/Silenciar sonido">🔊</button>
     </div>
     <div class="live-watermark">
-      <span class="live-dot"></span>
+      <img src="Icono_EstrellaCW_BCO.png" alt="☆" class="live-star-mini" onerror="this.style.display='none'" />
       <span id="liveClock">EN VIVO...</span>
     </div>
   </header>
@@ -625,7 +648,10 @@
 
     <!-- FASE 1: JALAR LA CADENA DEL BAÑO -->
     <section class="card flush-stage" id="flushSection">
-      <span class="badge-day">BIENVENIDO AL TRONO</span>
+      <span class="badge-day">
+        <img src="Icono_EstrellaCW_BCO.png" alt="" style="width:12px;height:12px;" onerror="this.style.display='none'" />
+        BIENVENIDO AL TRONO
+      </span>
       <h2 class="card-title">Jala la cadena para activar la promo de HOY</h2>
       <p class="card-desc">Desliza la palanca hacia abajo para soltar la bola del Pinball.</p>
 
@@ -640,11 +666,10 @@
     <section class="pinball-section" id="pinballSection">
       <div class="pinball-hud">
         <span>🎯 PINBALL DEL TRONO</span>
-        <span>Pts: <strong id="pinballScore" style="color:#16c16b;">0</strong></span>
+        <span>Pts: <strong id="pinballScore" style="color:var(--jade-accent);">0</strong></span>
       </div>
 
       <div class="pinball-wrapper">
-        <!-- Promo protagonista de HOY visible en el fondo de la mesa -->
         <div class="pinball-bg-promo">
           <span class="badge-day" id="heroBadge">HOY</span>
           <h2 id="heroTitle"></h2>
@@ -664,11 +689,11 @@
     <!-- FASE 3: AL PERDER EL PINBALL -> PROMO DE TODOS LOS DÍAS -->
     <section class="secondary-section" id="secondarySection">
       <div class="pinball-lost-banner" id="pinballLostMsg">
-        ¡Se fue por el drenaje! 🚽 Hiciste 0 pts — pero igual te llevas la promo de TODOS LOS DÍAS:
+        ¡Se fue por el drenaje! 🚽 — pero igual te llevas la promo de TODOS LOS DÍAS:
       </div>
 
-      <div class="card" style="border-color: var(--wimbledon);">
-        <span class="badge-day" style="background:#1c2922; color:#16c16b; border:1px solid #16c16b;">TODOS LOS DÍAS</span>
+      <div class="card" style="border-color: var(--jade-accent);">
+        <span class="badge-day">TODOS LOS DÍAS</span>
         <h3 class="card-title" id="everydayTitle"></h3>
         <p class="card-desc" id="everydayDesc"></p>
         <div class="price-tag" id="everydayPrice"></div>
@@ -708,15 +733,14 @@
 
   <!-- PANTALLA NEGRA DE SEGURIDAD TROLL -->
   <div id="trollScreen">
-    <div class="brand-logo" id="trollLogoTrigger" style="margin-bottom:26px; opacity:0.85;">
-      <div class="brand-top">
-        CENTR
-        <svg class="star-svg" viewBox="0 0 24 24" fill="none" stroke="#16c16b" stroke-width="2.1" stroke-linejoin="round">
-          <polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26" />
-        </svg>
-        L
-      </div>
-      <div class="brand-bottom">WINGS</div>
+    <div class="brand-logo-wrap" id="trollLogoTrigger" style="margin-bottom:26px;">
+      <img
+        src="CW_BCO_HORIZONTAL.png"
+        alt="CENTRAL WINGS"
+        class="brand-logo-img"
+        onerror="this.style.display='none'; document.getElementById('brandFallbackTroll').style.display='block';"
+      />
+      <span class="brand-fallback" id="brandFallbackTroll">CENTR☆L WINGS</span>
     </div>
     <div class="troll-emoji" id="trollEmoji">💩</div>
     <div class="troll-title" id="trollTitle">ACCESO DENEGADO</div>
@@ -727,7 +751,7 @@
   <!-- MODAL SECRETO ADMIN (5 toques en logo) -->
   <div id="adminModal">
     <div class="admin-box">
-      <h3 style="color:#16c16b;">🛠️ Modo Admin (Pruebas)</h3>
+      <h3 style="color:var(--jade-accent);">🛠️ Modo Admin (Pruebas)</h3>
       <p style="font-size:0.8rem; color:var(--text-muted);">
         Simula cualquier día y desbloquea la seguridad para probar el flujo completo.
       </p>
@@ -747,6 +771,10 @@
   </div>
 
   <script>
+    // Cargar Icono_EstrellaCW_BCO.png para usarlo en los bumpers del Pinball
+    const starImg = new Image();
+    starImg.src = "Icono_EstrellaCW_BCO.png";
+
     // ==========================================
     // 1. MOTOR DE SONIDOS (WEB AUDIO API + MUTE)
     // ==========================================
@@ -770,7 +798,6 @@
         btn.classList.toggle("muted", muted);
       }
 
-      // Sonido realista de descarga de baño (ruido filtrado descendente + remolino)
       function flush() {
         if (muted) return;
         ensureCtx();
@@ -896,7 +923,7 @@
     };
 
     // ==========================================
-    // 3. SEGURIDAD TROLL BLINDADA
+    // 3. SEGURIDAD TROLL REFORZADA
     // ==========================================
     const TROLL_MESSAGES = {
       direct: {
@@ -912,12 +939,12 @@
       leave: {
         emoji: "👀",
         title: "¡Te cachamos saliendo!",
-        msg: "En cuanto minimizaste, cambiaste de app o bloqueaste el cel se borró todo. Si se lo querías enseñar a tu mesa, debías caminar con la pantalla prendida."
+        msg: "En cuanto minimizaste, cambiaste de app, editaste captura o bloqueaste el cel se borró todo. Si se lo querías enseñar a tu mesa, debías caminar con la pantalla prendida."
       },
       screenshot: {
         emoji: "📸",
         title: "¡Cero evidencia, compa!",
-        msg: "Detectamos intento de captura o copia. Lo que pasa en el baño de CENTR☆L WINGS se queda en el baño."
+        msg: "Detectamos gesto de captura o copia. Lo que pasa en el baño de CENTR☆L WINGS se queda en el baño."
       }
     };
 
@@ -956,12 +983,22 @@
         return;
       }
 
+      // Cambio de pestaña / minimizar / abrir miniatura de captura
       document.addEventListener("visibilitychange", () => {
         if (securityArmed && document.hidden) triggerTroll("leave");
       });
       window.addEventListener("blur", () => {
         if (securityArmed) triggerTroll("leave");
       });
+
+      // Gesto de 3 dedos (captura en Android)
+      document.addEventListener("touchstart", (e) => {
+        if (securityArmed && e.touches && e.touches.length >= 3) {
+          triggerTroll("screenshot");
+        }
+      }, { passive: true });
+
+      // Teclas de captura o copia
       window.addEventListener("keyup", (e) => {
         if (securityArmed && (e.key === "PrintScreen" || (e.metaKey && e.shiftKey))) {
           triggerTroll("screenshot");
@@ -1021,7 +1058,6 @@
       document.getElementById("everydayDesc").textContent = PROMO_TODOS_LOS_DIAS.desc;
       document.getElementById("everydayPrice").textContent = PROMO_TODOS_LOS_DIAS.price;
 
-      // Otros días en orden empezando por mañana
       const list = document.getElementById("otherDaysList");
       list.innerHTML = "";
       for (let i = 1; i <= 7; i++) {
@@ -1037,7 +1073,7 @@
             </div>
             <div style="font-weight:700; font-size:0.86rem; margin-bottom:2px;">${item.title}</div>
             <div class="day-row-desc">${item.desc}</div>
-            ${item.extra ? `<div class="day-row-desc" style="margin-top:4px; color:#16c16b;">${item.extra}</div>` : ""}
+            ${item.extra ? `<div class="day-row-desc" style="margin-top:4px; color:#52c997;">${item.extra}</div>` : ""}
           `;
           list.appendChild(row);
         }
@@ -1062,7 +1098,6 @@
     // ==========================================
     const chainHandle = document.getElementById("chainHandle");
     const chainLine = document.getElementById("chainLine");
-    const flushTrack = document.getElementById("flushTrack");
     let draggingChain = false;
     let startChainY = 0;
     let flushed = false;
@@ -1119,11 +1154,11 @@
     let rightAngle = Math.PI - 0.42;
 
     const bumpers = [
-      { x: 95, y: 110, r: 20, flash: 0 },
-      { x: 245, y: 110, r: 20, flash: 0 },
-      { x: 170, y: 65, r: 17, flash: 0 },
-      { x: 58, y: 245, r: 14, flash: 0 },
-      { x: 282, y: 245, r: 14, flash: 0 }
+      { x: 92, y: 108, r: 20, flash: 0 },
+      { x: 248, y: 108, r: 20, flash: 0 },
+      { x: 170, y: 60, r: 17, flash: 0 },
+      { x: 56, y: 245, r: 14, flash: 0 },
+      { x: 284, y: 245, r: 14, flash: 0 }
     ];
 
     const walls = [
@@ -1184,27 +1219,23 @@
       if (!pRunning) return;
       pCtx.clearRect(0, 0, pCanvas.width, pCanvas.height);
 
-      // Física de la bola
-      ball.vy += 0.21; // gravedad
+      ball.vy += 0.21;
       ball.x += ball.vx;
       ball.y += ball.vy;
 
-      // Limitar velocidad máxima
       const speed = Math.hypot(ball.vx, ball.vy);
       if (speed > 11.5) {
         ball.vx = (ball.vx / speed) * 11.5;
         ball.vy = (ball.vy / speed) * 11.5;
       }
 
-      // Paredes exteriores
       if (ball.x < ball.r) { ball.x = ball.r; ball.vx = Math.abs(ball.vx) * 0.85; }
       if (ball.x > pCanvas.width - ball.r) { ball.x = pCanvas.width - ball.r; ball.vx = -Math.abs(ball.vx) * 0.85; }
       if (ball.y < ball.r) { ball.y = ball.r; ball.vy = Math.abs(ball.vy) * 0.85; }
 
-      // Paredes inclinadas inferiores
       walls.forEach(w => {
         collideSegment(w.x1, w.y1, w.x2, w.y2, false, false);
-        pCtx.strokeStyle = "#2f4439";
+        pCtx.strokeStyle = "#3a7d66";
         pCtx.lineWidth = 6;
         pCtx.lineCap = "round";
         pCtx.beginPath();
@@ -1213,7 +1244,6 @@
         pCtx.stroke();
       });
 
-      // Bumpers
       bumpers.forEach(b => {
         const dx = ball.x - b.x;
         const dy = ball.y - b.y;
@@ -1234,15 +1264,20 @@
 
         pCtx.beginPath();
         pCtx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
-        pCtx.fillStyle = b.flash > 0 ? "#16c16b" : "rgba(13, 138, 75, 0.28)";
+        pCtx.fillStyle = b.flash > 0 ? "#52c997" : "rgba(20, 57, 46, 0.82)";
         pCtx.fill();
         pCtx.lineWidth = 2.5;
-        pCtx.strokeStyle = "#16c16b";
+        pCtx.strokeStyle = "#52c997";
         pCtx.stroke();
+
+        // Dibujar tu Icono_EstrellaCW_BCO.png dentro de cada bumper
+        if (starImg.complete && starImg.naturalWidth > 0) {
+          const s = b.r * 1.15;
+          pCtx.drawImage(starImg, b.x - s / 2, b.y - s / 2, s, s);
+        }
         if (b.flash > 0) b.flash--;
       });
 
-      // Paletas (Flippers)
       const targetL = leftPressed ? -0.55 : 0.42;
       const targetR = rightPressed ? Math.PI + 0.55 : Math.PI - 0.42;
       const prevL = leftAngle;
@@ -1262,23 +1297,20 @@
       collideSegment(lx1, ly1, lx2, ly2, true, leftAngle < prevL - 0.03);
       collideSegment(rx1, ry1, rx2, ry2, true, rightAngle > prevR + 0.03);
 
-      // Dibujar flippers
-      pCtx.strokeStyle = "#16c16b";
+      pCtx.strokeStyle = "#52c997";
       pCtx.lineWidth = 11;
       pCtx.lineCap = "round";
       pCtx.beginPath(); pCtx.moveTo(lx1, ly1); pCtx.lineTo(lx2, ly2); pCtx.stroke();
       pCtx.beginPath(); pCtx.moveTo(rx1, ry1); pCtx.lineTo(rx2, ry2); pCtx.stroke();
 
-      // Dibujar bola metálica
       pCtx.beginPath();
       pCtx.arc(ball.x, ball.y, ball.r, 0, Math.PI * 2);
       pCtx.fillStyle = "#ffffff";
       pCtx.fill();
       pCtx.lineWidth = 2;
-      pCtx.strokeStyle = "#16c16b";
+      pCtx.strokeStyle = "#52c997";
       pCtx.stroke();
 
-      // ¿Perdió la bola? -> Mostrar Promo Secundaria (Todos los Días)
       if (ball.y > pCanvas.height + 16) {
         pRunning = false;
         SoundFX.lose();
@@ -1293,7 +1325,6 @@
       pAnimId = requestAnimationFrame(loopPinball);
     }
 
-    // Controles Flippers (Touch + Mouse + Teclado)
     function bindFlipper(btnId, isLeft) {
       const btn = document.getElementById(btnId);
       const onDown = (e) => {
@@ -1348,25 +1379,22 @@
       document.getElementById("startArcadeBtn").style.display = "none";
       document.getElementById("mirrorTip").textContent = "🪞 Frota el espejo empañado con tu dedo para ver los demás días";
 
-      // Capa de vapor de baño
       mCtx.globalCompositeOperation = "source-over";
       const grad = mCtx.createLinearGradient(0, 0, mCanvas.width, mCanvas.height);
-      grad.addColorStop(0, "rgba(195, 212, 204, 0.96)");
-      grad.addColorStop(0.5, "rgba(165, 185, 175, 0.97)");
-      grad.addColorStop(1, "rgba(185, 202, 194, 0.96)");
+      grad.addColorStop(0, "rgba(205, 220, 214, 0.96)");
+      grad.addColorStop(0.5, "rgba(178, 198, 190, 0.97)");
+      grad.addColorStop(1, "rgba(196, 212, 206, 0.96)");
       mCtx.fillStyle = grad;
       mCtx.fillRect(0, 0, mCanvas.width, mCanvas.height);
 
-      // Gotitas decorativas de vapor
-      mCtx.fillStyle = "rgba(255, 255, 255, 0.25)";
+      mCtx.fillStyle = "rgba(255, 255, 255, 0.28)";
       for (let i = 0; i < 45; i++) {
         mCtx.beginPath();
         mCtx.arc(Math.random() * mCanvas.width, Math.random() * mCanvas.height, 2 + Math.random() * 4, 0, Math.PI * 2);
         mCtx.fill();
       }
 
-      // Texto en el vapor
-      mCtx.fillStyle = "rgba(20, 35, 28, 0.55)";
+      mCtx.fillStyle = "rgba(20, 57, 46, 0.72)";
       mCtx.font = "bold 20px sans-serif";
       mCtx.textAlign = "center";
       mCtx.fillText("☁️ ESPEJO EMPAÑADO ☁️", mCanvas.width / 2, mCanvas.height / 2 - 10);
@@ -1388,7 +1416,6 @@
       SoundFX.squeak();
       wipeStrokes++;
 
-      // Al limpiar suficiente área, se despeja completo para lectura cómoda
       if (wipeStrokes > 42) {
         mirrorCleared = true;
         mCanvas.style.opacity = "0";
@@ -1465,7 +1492,6 @@
 
       aCtx.clearRect(0, 0, aCanvas.width, aCanvas.height);
 
-      // Spawner con dificultad creciente
       aSpawnTimer++;
       const spawnEvery = Math.max(12, 38 - aLevel * 3);
       if (aSpawnTimer >= spawnEvery) {
@@ -1483,14 +1509,12 @@
         });
       }
 
-      // Jugador: Emoji 💩
       const poopY = aCanvas.height - 34;
       aCtx.font = "34px Arial";
       aCtx.textAlign = "center";
       aCtx.textBaseline = "middle";
       aCtx.fillText("💩", poopX, poopY);
 
-      // Objetos cayendo
       aCtx.font = "28px Arial";
       for (let i = aItems.length - 1; i >= 0; i--) {
         const it = aItems[i];
@@ -1508,9 +1532,9 @@
             SoundFX.lose();
             if (navigator.vibrate) navigator.vibrate([80, 40, 80]);
             aRunning = false;
-            aCtx.fillStyle = "rgba(0,0,0,0.8)";
+            aCtx.fillStyle = "rgba(10, 28, 22, 0.86)";
             aCtx.fillRect(0, 0, aCanvas.width, aCanvas.height);
-            aCtx.fillStyle = "#16c16b";
+            aCtx.fillStyle = "#52c997";
             aCtx.font = "bold 22px sans-serif";
             aCtx.fillText(`¡TE ATRAPÓ EL ${it.emoji}!`, aCanvas.width / 2, aCanvas.height / 2 - 18);
             aCtx.fillStyle = "#ffffff";
@@ -1581,7 +1605,6 @@
       document.getElementById("adminModal").style.display = "none";
     });
 
-    // Arrancar
     initSecurity();
     loadDayContent();
   </script>
